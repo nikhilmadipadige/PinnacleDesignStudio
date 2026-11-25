@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound() { return <main className="container flex min-h-screen flex-col justify-center pb-24 pt-32"><div className="eyebrow mb-5">404 · Not found</div><h1 className="display max-w-3xl text-7xl leading-[.84] md:text-[10rem]">This frame<br /><span className="text-white/35">is missing.</span></h1><Link href="/projects" className="mt-10 inline-flex w-fit border-b border-white/40 pb-2 text-[10px] uppercase tracking-[.16em]">Return to projects ↗</Link></main>; }

@@ -1,0 +1,7 @@
+packages:
+  - .
+
+disableSource: true
+allowBuilds:
+  sharp: true
+  esbuild: true

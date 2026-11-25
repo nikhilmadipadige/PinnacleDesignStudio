@@ -1,0 +1,3 @@
+'use client';
+import { Copy, ArrowUpRight } from 'lucide-react';
+export function ProjectActions() { return <div className="mt-8 flex flex-wrap gap-3"><button onClick={() => navigator.clipboard?.writeText(window.location.href)} className="inline-flex items-center gap-2 border border-white/30 px-4 py-3 text-[10px] uppercase tracking-[.15em] transition hover:bg-white hover:text-black"><Copy size={13} /> Copy link</button><a href="/project-brochure.pdf" download className="inline-flex items-center gap-2 bg-white px-4 py-3 text-[10px] uppercase tracking-[.15em] text-black transition hover:bg-white/80">Download project PDF <ArrowUpRight size={13} /></a></div>; }

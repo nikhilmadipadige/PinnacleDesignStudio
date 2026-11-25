@@ -1,0 +1,10 @@
+import type { Metadata } from 'next';
+import { Instrument_Serif, Inter_Tight } from 'next/font/google';
+import './globals.css';
+import { Nav } from '@/components/nav';
+import { SmoothScroll } from '@/components/smooth-scroll';
+
+const display = Instrument_Serif({ subsets: ['latin'], variable: '--font-display', weight: '400' });
+const sans = Inter_Tight({ subsets: ['latin'], variable: '--font-sans', weight: ['400', '500', '600'] });
+export const metadata: Metadata = { title: { default: 'Pinnacle Design Studio', template: '%s — Pinnacle Design Studio' }, description: 'A considered record of spaces made by Pinnacle Design Studio.', metadataBase: new URL('https://pinnacle-design-studio.example.com'), openGraph: { title: 'Pinnacle Design Studio', description: 'Architecture, interiors, and the spaces between.', type: 'website' } };
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" className={`${display.variable} ${sans.variable}`}><body><SmoothScroll /><Nav />{children}</body></html>; }
