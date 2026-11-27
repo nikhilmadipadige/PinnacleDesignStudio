@@ -1,30 +1,24 @@
-# Pinnacle Design Studio — delivery checklist
+# Pinnacle Design Studio — rebuild delivery checklist
 
-## Shared foundation and visual system
-- [ ] Create a working Next.js App Router + TypeScript project with Tailwind CSS and shadcn-style `/components/ui` structure.
-- [ ] Configure Motion from `motion/react`, Lenis, lucide-react, next/font typography, responsive design tokens, and the near-black/white/grey palette with restrained antique-gold accents.
-- [ ] Add persistent navigation with desktop links, mobile full-screen overlay, an Enquire CTA, footer, visible focus states, and touch-safe interactions.
-- [ ] Add `/manus-routes.json` covering `/`, `/projects`, `/projects/:slug`, `/philosophy`, `/founders`, and `/contact`.
+## Preserved foundation
+- [x] Preserve the existing projects index, statically generated project detail pages, philosophy section, contact form, footer, route metadata, sitemap, robots, and `/manus-routes.json` routes.
+- [x] Keep the existing portal-field component and reuse it in the home/founders atmosphere layers without rewriting its implementation.
+- [x] Keep the existing near-black, white, grey, and restrained antique-gold visual system, responsive typography, loading gate, form validation, and server-action seam.
 
-## Loading screen and home
-- [ ] Add a cinematic loading screen whose progress reflects real hero-asset readiness, remains under roughly 2.5 seconds in normal conditions, causes no layout shift, and is skipped on repeat visits via sessionStorage.
-- [ ] Build the dark home hero with an image-led curved gallery whose cards flatten at the centre, fade at the edges, and respond to scroll/drag without fighting page scroll.
-- [ ] Add featured projects, a short studio introduction, and an obvious Projects path below the hero.
+## Phase 1 — home hero gallery
+- [x] Rebuild only the home hero as CSS 3D: no WebGL or React Three Fiber; use a centered black card with a centered two-line white headline, eight image cards, perspective transforms, a flat centre card, curved outer cards, a right-edge fade, and a centered caption.
+- [x] Provide automatic drift, drag/swipe input, horizontal wheel input, pointer cancellation, and reduced-motion handling without fighting vertical page scroll.
+- [x] Verify the gallery at 1440px desktop and 390px mobile: at least five cards are visible on desktop, at least three on mobile, the headline remains centered and legible, the centre card is flat, outer cards curve, the right edge fades, and no WebGL canvas is used.
 
-## Projects and proof-of-work details
-- [ ] Add eight typed projects across Residential, Commercial, Hospitality, and Interiors, with stable placeholder architecture imagery and all copy kept in `/data`.
-- [ ] Build `/projects` with immersive project tiles, hover/scroll reveals, typology filters, and grid/list toggle controls.
-- [ ] Build statically generated `/projects/[slug]` pages with a full-bleed hero, project specs, gallery, story, next-project link, Copy link control, and Download project PDF control.
-- [ ] Ensure unknown project slugs return a real not-found response and detail-page metadata reflects the loaded project.
+## Phase 2 — founders infinity globe
+- [x] Use the supplied appendix `Infinite Menu` engine and `gl-matrix` implementation as the globe core; do not replace its sphere geometry, shaders, Arcball math, camera/FOV logic, radius, snapping, or render behavior.
+- [x] Load the engine through `next/dynamic` with `ssr: false`, use same-origin founder images from `/public/founders/`, and provide a WebGL2-unavailable fallback carousel/list.
+- [x] Add only permitted hardening: RAF cancellation, stopped/disposed state, IntersectionObserver pause/resume, Strict Mode cleanup protection, WebGL context-loss stop/cleanup, touch-device DPR capped at 1.5, `touchAction: pan-y`, and pointercancel handling.
+- [x] Update the overlay so the founder name and role sit bottom-left and the hairline circular ArrowUpRight control scrolls to founder anchors.
+- [x] Verify the globe at 1440px desktop and 390px mobile with the black canvas treatment, draggable/inertial interaction surface, founder caption/action overlay, same-origin assets, and fallback path.
 
-## Philosophy, founders, and atmosphere
-- [ ] Add `/philosophy` with large statements that reveal word-by-word/on-scroll, principles, a pinned/parallax-style section, and a restrained 3D-inspired accent.
-- [ ] Add typed founder data for Julian Croft, Marcus Thorne, Clara Sterling, Alexander Vance, and Elena Rostova, including role, image, link, and description.
-- [ ] Add the founders infinity-globe experience with draggable/inertial presentation, nearest-founder snap, caption/action controls, black canvas treatment, and a swipeable fallback when WebGL/reduced-motion conditions require it.
-- [ ] Integrate the provided portal-field component at most twice with a monochrome-capable/static-gradient fallback and lazy mounting behavior.
-
-## Contact and quality
-- [ ] Add `/contact` with name, email, phone, project type, budget range, and message fields; validate with zod; show success/error states; and keep the Resend server-action seam environment-driven.
-- [ ] Add accessible labels, keyboard navigation, descriptive alt text, reduced-motion behavior, and responsive mobile layouts targeting smooth performance.
-- [ ] Add route-level metadata, Open Graph/Twitter metadata where a real public origin is configured, sitemap, robots, and a placeholder project PDF.
-- [ ] Confirm typecheck/build and representative desktop/mobile route rendering before checkpointing.
+## Phase 3 — polish and delivery
+- [x] Add the translucent blurred navigation backdrop and hairline border without changing the existing navigation destinations or mobile menu.
+- [x] Make the project detail action visibly read `Download PDF` with a restrained grey treatment while preserving the download asset.
+- [x] Run `pnpm typecheck` and `pnpm build`; verify representative routes return HTTP 200 after the managed Preview runtime is restarted.
+- [x] Capture desktop and mobile screenshots after runtime stabilization and record the final checkpoint on `origin/main`.
