@@ -16,6 +16,8 @@ const fanProjects = projects.slice(0, 7).map((project) => ({
   alt: project.title,
 }));
 
+// Ten unique sources from the shared hero folder. The Gadia Nivas project image
+// is the same source as hero-01, so it is intentionally not imported separately.
 const heroImages = [
   '/hero/hero-01.webp',
   '/hero/hero-02.webp',
@@ -27,8 +29,6 @@ const heroImages = [
   '/hero/hero-08.webp',
   '/hero/hero-09.webp',
   '/hero/hero-10.webp',
-  '/hero/hero-11.webp',
-  '/hero/hero-12.webp',
 ];
 
 export default function Home() {
