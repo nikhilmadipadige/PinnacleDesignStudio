@@ -15,12 +15,12 @@ const images = [
   ['photo-1510798831971-661eb04b3739', 'Cabin opening to a distant landscape'],
 ].map(([id, alt]) => [`https://images.unsplash.com/${id}?auto=format&fit=crop&w=720&q=86`, alt] as const);
 
-const CARD_WIDTH = 260;
-const GAP = 16;
+const CARD_WIDTH = 300;
+const GAP = 14;
 const SPACING = CARD_WIDTH + GAP;
-const MOBILE_CARD_WIDTH = 236;
-const MOBILE_GAP = 14;
-const CARD_RATIO = 0.62;
+const MOBILE_CARD_WIDTH = 260;
+const MOBILE_GAP = 16;
+const CARD_RATIO = 0.56;
 
 function wrap(value: number, total: number) {
   let next = value;
@@ -119,7 +119,7 @@ export function HeroGallery() {
 
   return <div ref={rootRef} className="hero-card relative h-[440px] w-full overflow-hidden rounded-2xl border border-[#1f1f1f] bg-[#0a0a0a] md:h-[560px]" onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
     <div className="pointer-events-none absolute inset-x-0 top-11 z-20 text-center md:top-14"><h1 className="font-sans text-[clamp(36px,5vw,64px)] font-semibold leading-[.92] tracking-[-.045em] text-white">Every frame,<br />brought into focus.</h1></div>
-    <div className="pointer-events-none absolute inset-x-0 top-[158px] h-[205px] [perspective:1200px] md:top-[214px] md:h-[225px]">
+    <div className="pointer-events-none absolute inset-x-0 top-[132px] h-[230px] [perspective:1200px] md:top-[130px] md:h-[230px]">
       {images.map(([src, alt], index) => {
         const spacing = mobile ? MOBILE_CARD_WIDTH + MOBILE_GAP : SPACING;
         const cardWidth = mobile ? MOBILE_CARD_WIDTH : CARD_WIDTH;
@@ -132,7 +132,7 @@ export function HeroGallery() {
         const translateZ = Math.max(-54, 112 - abs * 40);
         const translateY = Math.min(20, abs * 7);
         const scale = 1 + Math.min(.09, abs * .028);
-        return <motion.div key={`${src}-${index}`} className="absolute left-1/2 top-1/2 overflow-hidden rounded-[20px] border border-white/15 bg-white/5 shadow-2xl" style={{ width: cardWidth, height: cardWidth * CARD_RATIO, transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${translateY}px), ${translateZ}px) rotateY(${rotate}deg) scale(${scale})`, opacity, zIndex: Math.round(100 - abs * 10) }}><Image src={src} alt={alt} fill sizes="320px" className="object-cover grayscale" priority={index < 4} /></motion.div>;
+        return <motion.div key={`${src}-${index}`} className="absolute left-1/2 top-1/2 overflow-hidden rounded-[20px] border border-white/15 bg-white/5 shadow-2xl" style={{ width: cardWidth, height: cardWidth * CARD_RATIO, transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${translateY}px), ${translateZ}px) rotateY(${rotate}deg) scale(${scale})`, opacity, zIndex: Math.round(100 - abs * 10) }}><Image src={src} alt={alt} fill sizes="360px" className="object-cover saturate-[1.12]" priority={index < 4} /></motion.div>;
       })}
     </div>
     <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[16%] bg-gradient-to-r from-[#0a0a0a] to-transparent" />
