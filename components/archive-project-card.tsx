@@ -6,7 +6,7 @@ export function ArchiveProjectCard({ project, list = false }: { project: Archive
   return (
     <Link
       id={project.slug}
-      href={`/projects#${project.slug}`}
+      href={`/projects/${project.slug}`}
       className={`group block ${list ? 'grid grid-cols-[72px_1fr_auto] items-center gap-4 border-t border-white/15 py-5 md:grid-cols-[80px_1fr_1fr_auto]' : ''}`}
     >
       {!list && (

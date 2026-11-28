@@ -18,7 +18,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     meta: 'Residential · Interiors',
     image: '/projects-covers/flat-301.webp',
     alt: 'FLAT 301 interior',
-    href: '/projects#flat-301',
+    href: '/projects/flat-301',
   },
   {
     slug: 'gadia-nivas',
@@ -26,7 +26,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     meta: 'Residential · Interiors',
     image: '/projects-covers/gadia-nivas.webp',
     alt: 'Gadia Nivas interior',
-    href: '/projects#gadia-nivas',
+    href: '/projects/gadia-nivas',
   },
   {
     slug: 'revive-25',
@@ -34,7 +34,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     meta: 'Residential · Interiors',
     image: '/projects-covers/revive-25.webp',
     alt: 'Revive-25 interior',
-    href: '/projects#revive-25',
+    href: '/projects/revive-25',
   },
   {
     slug: 'mr-uma',
@@ -42,7 +42,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     meta: 'Residential · Interiors',
     image: '/projects-covers/mr-uma.webp',
     alt: 'Mr. Uma interior',
-    href: '/projects#mr-uma',
+    href: '/projects/mr-uma',
   },
   {
     slug: 'mr-pottel-great-meat-mate',
@@ -50,6 +50,6 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     meta: 'Hospitality · Interiors',
     image: '/projects-covers/mr-pottel-great-meat-mate.webp',
     alt: 'Mr. Pottel – Great Meat Mate interior',
-    href: '/projects#mr-pottel-great-meat-mate',
+    href: '/projects/mr-pottel-great-meat-mate',
   },
 ];
