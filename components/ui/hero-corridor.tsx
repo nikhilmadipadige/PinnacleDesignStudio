@@ -9,9 +9,10 @@ import { ArrowDown, ArrowUpRight } from "lucide-react"
 interface HeroCorridorProps {
   /** Image paths. Portrait-friendly photos work best (cropped to 3:4). Cycled if fewer than 12. */
   images: string[]
-  /** Small label above the headline. Reuse the site's existing hero eyebrow text. */
-  eyebrow?: string
-  headline?: [string, string]
+  /** Brand line shown over the image corridor. */
+  brand?: string
+  /** Studio positioning line shown below the brand line. */
+  strapline?: string
   cta?: { text: string; href: string }
   /** Called once the first images have decoded (use it to dismiss the loading screen). */
   onReady?: () => void
@@ -104,24 +105,30 @@ const css = `
   text-align: center;
   pointer-events: none;
 }
-.pinnacle-hero .pinnacle-eyebrow {
-  margin: 0 0 1.25rem;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--hero-eyebrow, #a1a1a1);
-}
 .pinnacle-hero .pinnacle-headline {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 5rem);
+  max-width: 18ch;
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(2.25rem, 7vw, 6.5rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
+  letter-spacing: 0.045em;
+  line-height: 0.98;
+  text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 2px 36px rgba(0, 0, 0, 0.6);
 }
-.pinnacle-hero .pinnacle-headline span { display: block; }
+.pinnacle-hero .pinnacle-strapline {
+  max-width: 34rem;
+  margin-top: 1.2rem;
+  color: rgba(255, 255, 255, 0.76);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.7);
+}
 .pinnacle-hero .pinnacle-cta {
   display: inline-flex;
   align-items: center;
@@ -193,8 +200,8 @@ function getLayout() {
 
 export function HeroCorridor({
   images,
-  eyebrow = "Pinnacle Design Studio",
-  headline = ["Every frame,", "brought into focus."],
+  brand = "Pinnacle Design Studio",
+  strapline = "Scaling Architectural Peaks with Precision.",
   cta = { text: "View projects", href: "/projects" },
   onReady,
 }: HeroCorridorProps) {
@@ -349,11 +356,8 @@ export function HeroCorridor({
       <div className="pinnacle-fade" aria-hidden="true" />
 
       <div className="pinnacle-content">
-        <p className="pinnacle-eyebrow">{eyebrow}</p>
-        <h1 className="pinnacle-headline">
-          <span>{headline[0]}</span>
-          <span>{headline[1]}</span>
-        </h1>
+        <h1 className="pinnacle-headline">{brand}</h1>
+        <p className="pinnacle-strapline">{strapline}</p>
         <Link href={cta.href} className="pinnacle-cta">
           {cta.text}
           <ArrowUpRight size={16} aria-hidden="true" />

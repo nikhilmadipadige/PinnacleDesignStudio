@@ -1,1 +1,1 @@
-export default { logoUrl: 'https://dummyimage.com/640x160/0a0a0a/f1f0ec.png&text=PINNACLE+DESIGN+STUDIO' };
+export default { logoUrl: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663894332097/QOFZHjGySQeOQxgO.png' };
