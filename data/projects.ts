@@ -65,7 +65,7 @@ const umaImages = [
 
 function record(args: Omit<Project, 'excerpt' | 'story' | 'image' | 'gallery'> & { cover: string; excerpt: string; story: string }): Project {
   const { cover, ...project } = args;
-  return { ...project, image: cover, gallery: project.images.map((image) => image.src) };
+  return { ...project, image: cover, gallery: project.images.map((image) => image.src), pdfHref: '/project-brochure.pdf' };
 }
 
 export const projects: Project[] = [
