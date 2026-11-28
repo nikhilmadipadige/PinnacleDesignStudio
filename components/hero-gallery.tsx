@@ -15,11 +15,12 @@ const images = [
   ['photo-1510798831971-661eb04b3739', 'Cabin opening to a distant landscape'],
 ].map(([id, alt]) => [`https://images.unsplash.com/${id}?auto=format&fit=crop&w=720&q=86`, alt] as const);
 
-const CARD_WIDTH = 210;
-const GAP = 12;
+const CARD_WIDTH = 260;
+const GAP = 16;
 const SPACING = CARD_WIDTH + GAP;
-const MOBILE_CARD_WIDTH = 200;
-const MOBILE_GAP = 12;
+const MOBILE_CARD_WIDTH = 236;
+const MOBILE_GAP = 14;
+const CARD_RATIO = 0.62;
 
 function wrap(value: number, total: number) {
   let next = value;
@@ -117,8 +118,8 @@ export function HeroGallery() {
   };
 
   return <div ref={rootRef} className="hero-card relative h-[440px] w-full overflow-hidden rounded-2xl border border-[#1f1f1f] bg-[#0a0a0a] md:h-[560px]" onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
-    <div className="pointer-events-none absolute inset-x-0 top-10 z-20 text-center md:top-12"><h1 className="font-sans text-[clamp(36px,5vw,64px)] font-semibold leading-[.92] tracking-[-.045em] text-white">Every frame,<br />brought into focus.</h1></div>
-    <div className="pointer-events-none absolute inset-x-0 top-[155px] h-[205px] [perspective:1200px] md:top-[205px] md:h-[220px]">
+    <div className="pointer-events-none absolute inset-x-0 top-11 z-20 text-center md:top-14"><h1 className="font-sans text-[clamp(36px,5vw,64px)] font-semibold leading-[.92] tracking-[-.045em] text-white">Every frame,<br />brought into focus.</h1></div>
+    <div className="pointer-events-none absolute inset-x-0 top-[158px] h-[205px] [perspective:1200px] md:top-[214px] md:h-[225px]">
       {images.map(([src, alt], index) => {
         const spacing = mobile ? MOBILE_CARD_WIDTH + MOBILE_GAP : SPACING;
         const cardWidth = mobile ? MOBILE_CARD_WIDTH : CARD_WIDTH;
@@ -126,15 +127,17 @@ export function HeroGallery() {
         const x = wrap(raw, spacing * images.length);
         const d = x / spacing;
         const abs = Math.abs(d);
-        const rotate = Math.max(-35, Math.min(35, -d * 13));
-        const opacity = d > 2.1 ? Math.max(0, 1 - (d - 2.1) * 1.45) : d < -3.1 ? .82 : 1;
-        const translateZ = Math.max(-30, 82 - abs * 28);
-        return <motion.div key={`${src}-${index}`} className="absolute left-1/2 top-1/2 overflow-hidden rounded-[20px] border border-white/15 bg-white/5 shadow-2xl" style={{ width: cardWidth, height: cardWidth * .714, transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${Math.min(15, abs * 4)}px), ${translateZ}px) rotateY(${rotate}deg) scale(${1 + Math.min(.08, abs * .025)})`, opacity, zIndex: Math.round(100 - abs * 10) }}><Image src={src} alt={alt} fill sizes="280px" className="object-cover grayscale" priority={index < 4} /></motion.div>;
+        const rotate = Math.max(-38, Math.min(38, -d * 16));
+        const opacity = d > 1.9 ? Math.max(0, 1 - (d - 1.9) * 1.55) : d < -2.9 ? .72 : 1;
+        const translateZ = Math.max(-54, 112 - abs * 40);
+        const translateY = Math.min(20, abs * 7);
+        const scale = 1 + Math.min(.09, abs * .028);
+        return <motion.div key={`${src}-${index}`} className="absolute left-1/2 top-1/2 overflow-hidden rounded-[20px] border border-white/15 bg-white/5 shadow-2xl" style={{ width: cardWidth, height: cardWidth * CARD_RATIO, transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${translateY}px), ${translateZ}px) rotateY(${rotate}deg) scale(${scale})`, opacity, zIndex: Math.round(100 - abs * 10) }}><Image src={src} alt={alt} fill sizes="320px" className="object-cover grayscale" priority={index < 4} /></motion.div>;
       })}
     </div>
     <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[16%] bg-gradient-to-r from-[#0a0a0a] to-transparent" />
     <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[28%] bg-gradient-to-l from-[#0a0a0a] via-[#0a0a0a]/90 to-transparent" />
-    <p className="pointer-events-none absolute inset-x-5 bottom-9 z-20 mx-auto max-w-[30ch] text-center text-[13px] leading-snug text-[#a1a1a1] md:bottom-10">Images curve in from one edge, flatten out at the centre, then fade away round the other.</p>
+    <p className="pointer-events-none absolute inset-x-5 bottom-9 z-20 mx-auto max-w-[30ch] text-center text-[13px] leading-snug text-[#a1a1a1] md:bottom-11">Images curve in from one edge, flatten out at the centre, then fade away round the other.</p>
     <div className="pointer-events-none absolute bottom-3 left-1/2 hidden -translate-x-1/2 text-[18px] text-white/70 md:block">✦</div>
   </div>;
 }
