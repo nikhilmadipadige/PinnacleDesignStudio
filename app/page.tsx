@@ -3,18 +3,12 @@ import Image from 'next/image';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { HeroCorridor } from '@/components/ui/hero-corridor';
 import { SelectedWorkFan } from '@/components/ui/selected-work-fan';
-import { projects } from '@/data/projects';
+import { selectedWorkProjects } from '@/data/selected-work';
 import { founders } from '@/data/founders';
 import PortalFieldCollection from '@/components/ui/portal-field';
 import { LoadingGate } from '@/components/loading-gate';
 
-const fanProjects = projects.slice(0, 7).map((project) => ({
-  slug: project.slug,
-  title: project.title,
-  meta: `${project.typology} · ${project.location} · ${project.year}`,
-  image: project.image,
-  alt: project.title,
-}));
+const fanProjects = selectedWorkProjects;
 
 // Twelve unique user-provided sources. The Gadia Nivas project image is the same
 // source as hero-01, so it is intentionally not imported separately; the final

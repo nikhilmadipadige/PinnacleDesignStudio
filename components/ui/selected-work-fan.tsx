@@ -15,6 +15,8 @@ export interface FanProject {
   meta?: string
   image: string
   alt: string
+  /** Optional archive or future detail destination for presentation-only sets. */
+  href?: string
 }
 
 interface SelectedWorkFanProps {
@@ -120,7 +122,7 @@ export function SelectedWorkFan({
       skipNextClick.current = false
       return
     }
-    if (hover !== null) router.push(`/projects/${projects[hover].slug}`)
+    if (hover !== null) router.push(projects[hover].href ?? `/projects/${projects[hover].slug}`)
   }
 
   const spring = reduceMotion
@@ -168,7 +170,7 @@ export function SelectedWorkFan({
                 transition={{ ...spring, delay: !entered && !reduceMotion ? i * 0.05 : 0 }}
               >
                 <Link
-                  href={`/projects/${project.slug}`}
+                  href={project.href ?? `/projects/${project.slug}`}
                   aria-label={project.meta ? `${project.title}, ${project.meta}` : project.title}
                   onFocus={() => setHover(i)}
                   onBlur={() => setHover(null)}
@@ -222,7 +224,7 @@ export function SelectedWorkFan({
               {projects.map((project) => (
                 <Link
                   key={`${copy}-${project.slug}`}
-                  href={`/projects/${project.slug}`}
+                  href={project.href ?? `/projects/${project.slug}`}
                   tabIndex={copy > 0 ? -1 : undefined}
                   className="relative block aspect-[16/10] w-[78vw] max-w-[340px] shrink-0 overflow-hidden rounded-xl"
                   style={{ boxShadow: SHADOW }}
