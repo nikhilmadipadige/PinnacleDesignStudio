@@ -5,6 +5,7 @@ const nextConfig = {
   // React Client Manifest when a production build runs while Preview is open.
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   images: {
+    qualities: [70, 75],
     remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
   },
 };

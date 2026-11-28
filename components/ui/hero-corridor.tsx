@@ -9,6 +9,8 @@ import { ArrowDown, ArrowUpRight } from "lucide-react"
 interface HeroCorridorProps {
   /** Image paths. Portrait-friendly photos work best (cropped to 3:4). Cycled if fewer than 12. */
   images: string[]
+  /** Small discipline line shown above the wordmark. */
+  eyebrow?: string
   /** Brand line shown over the image corridor. */
   brand?: string
   /** Studio positioning line shown below the brand line. */
@@ -19,7 +21,8 @@ interface HeroCorridorProps {
 }
 
 const DESKTOP_COUNT = 12
-const MOBILE_COUNT = 8 // planes with index >= this are hidden below 768px
+const MOBILE_COUNT = 6 // planes with index >= this are hidden below 768px
+const EAGER_COUNT = 4
 const Z_FAR = -2400
 const Z_NEAR = 780
 const RANGE = Z_NEAR - Z_FAR
@@ -78,6 +81,7 @@ const css = `
 .pinnacle-hero .pinnacle-plane img {
   pointer-events: none;
   object-fit: cover;
+  will-change: opacity;
 }
 /* Hide the planes until the layout has been applied, so nothing flashes before JS runs. */
 .pinnacle-hero[data-ready="false"] .pinnacle-plane { visibility: hidden; }
@@ -106,28 +110,46 @@ const css = `
   pointer-events: none;
 }
 .pinnacle-hero .pinnacle-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
   margin: 0;
-  max-width: 18ch;
   font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(2.25rem, 7vw, 6.5rem);
-  font-weight: 600;
-  letter-spacing: 0.045em;
+  font-size: clamp(2.65rem, 8.4vw, 7.5rem);
+  font-weight: 400;
+  letter-spacing: 0.075em;
   line-height: 0.98;
   text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 2px 36px rgba(0, 0, 0, 0.6);
 }
-.pinnacle-hero .pinnacle-strapline {
-  max-width: 34rem;
-  margin-top: 1.2rem;
-  color: rgba(255, 255, 255, 0.76);
+.pinnacle-hero .pinnacle-word {
+  display: block;
+  white-space: nowrap;
+}
+.pinnacle-hero .pinnacle-eyebrow {
+  max-width: 42rem;
+  margin-bottom: 1.25rem;
+  color: rgba(255, 255, 255, 0.54);
   font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-size: clamp(0.52rem, 0.75vw, 0.72rem);
   font-weight: 500;
-  letter-spacing: 0.16em;
-  line-height: 1.5;
+  letter-spacing: 0.28em;
+  line-height: 1.4;
   text-transform: uppercase;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+.pinnacle-hero .pinnacle-strapline {
+	max-width: 34rem;
+	margin-top: 1.5rem;
+	color: rgba(255, 255, 255, 0.76);
+	font-family: var(--font-sans), Arial, sans-serif;
+	font-size: clamp(0.78rem, 1.2vw, 1rem);
+	font-weight: 400;
+	letter-spacing: 0.06em;
+	line-height: 1.5;
+	text-shadow: 0 2px 22px rgba(0, 0, 0, 0.7);
 }
 .pinnacle-hero .pinnacle-cta {
   display: inline-flex;
@@ -200,6 +222,7 @@ function getLayout() {
 
 export function HeroCorridor({
   images,
+  eyebrow,
   brand = "Pinnacle Design Studio",
   strapline = "Scaling Architectural Peaks with Precision.",
   cta = { text: "View projects", href: "/projects" },
@@ -224,7 +247,8 @@ export function HeroCorridor({
     let visible = true
     let raf = 0
 
-    gsap.ticker.lagSmoothing(0)
+    // Keep long background-tab gaps from producing a large catch-up jump.
+    gsap.ticker.lagSmoothing(500, 33)
 
     const activePlanes = () => allPlanes.filter((p) => getComputedStyle(p).display !== "none")
 
@@ -343,9 +367,9 @@ export function HeroCorridor({
                 src={src}
                 alt=""
                 fill
-                sizes="(max-width: 767px) 40vw, 36vw"
+                sizes="(max-width: 767px) 28vw, 28vw"
                 quality={70}
-                loading={i < MOBILE_COUNT ? "eager" : "lazy"}
+                loading={i < EAGER_COUNT ? "eager" : "lazy"}
                 draggable={false}
               />
             </div>
@@ -356,7 +380,12 @@ export function HeroCorridor({
       <div className="pinnacle-fade" aria-hidden="true" />
 
       <div className="pinnacle-content">
-        <h1 className="pinnacle-headline">{brand}</h1>
+        {eyebrow ? <p className="pinnacle-eyebrow">{eyebrow}</p> : null}
+        <h1 className="pinnacle-headline" aria-label={brand}>
+          {brand.split(/\s+/).map((word, index) => (
+            <span className="pinnacle-word" key={`${word}-${index}`}>{word}</span>
+          ))}
+        </h1>
         <p className="pinnacle-strapline">{strapline}</p>
         <Link href={cta.href} className="pinnacle-cta">
           {cta.text}
