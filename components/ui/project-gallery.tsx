@@ -172,7 +172,6 @@ const chipRef = useRef<HTMLDivElement>(null)
 const tileEls = useRef<(HTMLDivElement | null)[]>([])
 const suppressClick = useRef(false)
 const kickRef = useRef<() => void>(() => {})
-const skipRef = useRef<() => void>(() => {})
 const s = useRef<PanState>({
 x: 0, y: 0, tx: 0, ty: 0, minX: 0, minY: 0, startX: 0, startY: 0,
 depths: [], mx: 0, my: 0, mouse: false, dragging: false, running: false,
@@ -195,11 +194,6 @@ clearTimeout(t1)
 clearTimeout(t2)
 }
 }, [hasLayout, reduce])
-skipRef.current = () => {
-if (phaseRef.current !== "title") return
-setPhase("camera")
-setTimeout(() => setPhase("ready"), 2400)
-}
 /* ---------- apply the pan position to the DOM (no React state per frame)
 ---------- */
 const apply = useCallback(() => {
@@ -311,7 +305,10 @@ if (chipRef.current) chipRef.current.style.opacity = "0"
 }
 const onDown = (e: PointerEvent) => {
 if (e.button !== 0) return
-skipRef.current()
+if (phaseRef.current === "title") {
+setPhase("ready")
+phaseRef.current = "ready"
+}
 if (phaseRef.current !== "ready" || lightboxOpen.current) return
 suppressClick.current = false
 const startX = e.clientX

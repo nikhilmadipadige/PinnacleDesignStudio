@@ -20,7 +20,7 @@ interface HeroCorridorProps {
   cta?: { text: string; href: string }
 }
 
-const HERO_SCROLL_HEIGHT = 1120
+const HERO_SCROLL_HEIGHT = 720
 
 export function HeroCorridor({
   eyebrow = "Architecture · Interior Design · Landscape Design",
@@ -48,14 +48,14 @@ export function HeroCorridor({
   )
   const brandOpacity = useTransform(
     scrollY,
-    reduceMotion ? [0, 1] : [HERO_SCROLL_HEIGHT * 0.78, HERO_SCROLL_HEIGHT],
+    reduceMotion ? [0, 1] : [HERO_SCROLL_HEIGHT * 0.72, HERO_SCROLL_HEIGHT * 0.94],
     reduceMotion ? [1, 1] : [0, 1],
   )
   const clipPath = useMotionTemplate`polygon(${clipStart}% ${clipStart}%, ${clipEnd}% ${clipStart}%, ${clipEnd}% ${clipEnd}%, ${clipStart}% ${clipEnd}%)`
 
   return (
     <section
-      className="relative h-[calc(100svh+1120px)] min-h-[980px] overflow-hidden bg-black text-white"
+      className="relative h-[calc(100svh+720px)] bg-black text-white"
       aria-label="Pinnacle Design Studio introduction"
     >
       <div className="sticky top-0 h-svh min-h-[620px] w-full overflow-hidden bg-black">
@@ -66,7 +66,7 @@ export function HeroCorridor({
           <motion.div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-[center_42%]"
             style={{
-              backgroundImage: 'url("/hero/smooth-scroll-hero.webp")',
+              backgroundImage: 'url("/hero/smooth-scroll-hero.jpg")',
               backgroundSize,
               willChange: "background-size",
             }}

@@ -1478,7 +1478,7 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false })
 
 
          const handleActiveItem = (index: number) => {
-          if (!items.length) return;
+          if (!items.length || autoRotate) return;
           const itemIndex = index % items.length;
           setActiveItem(items[itemIndex]);
          };
@@ -1524,6 +1524,16 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false })
         observer?.disconnect();
         sketch?.dispose();
     };
+  }, [items]);
+
+  useEffect(() => {
+      if (!autoRotate || items.length < 2) return;
+      let index = 0;
+      const timer = window.setInterval(() => {
+          index = (index + 1) % items.length;
+          setActiveItem(items[index]);
+      }, 3500);
+      return () => window.clearInterval(timer);
   }, [items]);
 
 

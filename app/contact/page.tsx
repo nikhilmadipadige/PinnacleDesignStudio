@@ -28,7 +28,7 @@ export default function ContactPage() {
             <span className="flex items-center justify-between gap-4 text-xl text-white transition-colors group-hover:text-white/65 md:text-3xl">+91 95054 50230 <ArrowUpRight size={20} /></span>
           </a>
         </div>
-        <p className="mt-10 max-w-sm text-sm leading-relaxed text-white/45">New Delhi · Goa · Everywhere in between</p>
+        <p className="mt-10 max-w-sm text-sm leading-relaxed text-white/45">Hyderabad, Telangana - India</p>
       </div>
     </section>
   </main>;
