@@ -1,8 +1,35 @@
-'use client';
-import type { FormEvent } from 'react';
-import { useState, useTransition } from 'react';
+import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import PortalFieldCollection from '@/components/ui/portal-field';
-import { sendEnquiry } from './actions';
-export default function ContactPage() { const [sent, setSent] = useState(false); const [error, setError] = useState(''); const [pending, startTransition] = useTransition(); function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); setError(''); const form = new FormData(event.currentTarget); const input = Object.fromEntries(form.entries()) as Record<string, string>; startTransition(async () => { const result = await sendEnquiry(input); if (result.ok) setSent(true); else setError(result.error || 'Something went wrong.'); }); }
- return <main className="relative min-h-screen overflow-hidden pb-32 pt-36 md:pt-48"><PortalFieldCollection className="top-0 h-[760px]" /><section className="container relative grid gap-20 md:grid-cols-[1fr_1.15fr]"><div><div className="eyebrow mb-6">Start a conversation</div><h1 className="display text-7xl leading-[.82] md:text-[9rem]">Let’s make<br /><span className="text-white/35">space.</span></h1><div className="mt-16 space-y-5 text-sm text-white/55"><p>For new commissions, collaborations, and everything in between.</p><a className="block text-white underline underline-offset-4" href="mailto:hello@pinnacledesign.studio">hello@pinnacledesign.studio</a><p>New Delhi · Goa · Everywhere in between</p></div></div><div className="border-t border-white/20 pt-7">{sent ? <div className="py-12"><div className="eyebrow mb-4">Message received</div><h2 className="display text-5xl">Thank you. We’ll be in touch.</h2></div> : <form onSubmit={submit} className="space-y-7"><div className="grid gap-7 md:grid-cols-2">{[['name', 'Name *'], ['email', 'Email *'], ['phone', 'Phone'], ['projectType', 'Project type']].map(([name, label]) => <label key={name} className="block"><span className="meta mb-2 block">{label}</span><input required={name === 'name' || name === 'email'} name={name} type={name === 'email' ? 'email' : 'text'} className="w-full border-b border-white/25 bg-transparent py-3 text-base outline-none transition focus:border-white" /></label>)}</div><label className="block"><span className="meta mb-2 block">Budget range</span><select name="budget" className="w-full border-b border-white/25 bg-transparent py-3 text-base outline-none focus:border-white"><option className="bg-black">Select a range</option><option className="bg-black">₹25L — ₹50L</option><option className="bg-black">₹50L — ₹1Cr</option><option className="bg-black">₹1Cr+</option></select></label><label className="block"><span className="meta mb-2 block">Tell us about the project *</span><textarea required name="message" rows={4} className="w-full resize-none border-b border-white/25 bg-transparent py-3 text-base outline-none transition focus:border-white" /></label>{error && <p className="text-sm text-red-300" role="alert">{error}</p>}<button disabled={pending} className="inline-flex items-center gap-3 bg-white px-6 py-4 text-[10px] uppercase tracking-[.16em] text-black transition hover:bg-white/80 disabled:cursor-wait disabled:opacity-50">{pending ? 'Sending…' : 'Send enquiry'} <ArrowUpRight size={14} /></button></form>}</div></section></main>; }
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Contact Pinnacle Design Studio for architecture, interiors, and landscape design commissions.',
+};
+
+export default function ContactPage() {
+  return <main className="relative min-h-screen overflow-hidden pb-32 pt-36 md:pt-48">
+    <PortalFieldCollection className="top-0 h-[760px]" />
+    <section className="container relative grid gap-20 md:grid-cols-[1fr_1.15fr]">
+      <div>
+        <div className="eyebrow mb-6">Start a conversation</div>
+        <h1 className="display text-7xl leading-[.82] md:text-[9rem]">Let’s make<br /><span className="text-white/35">space.</span></h1>
+        <p className="mt-16 max-w-md text-sm leading-relaxed text-white/55">For new commissions, collaborations, and everything in between.</p>
+      </div>
+      <div className="border-t border-white/20 pt-7">
+        <div className="eyebrow mb-10">Direct contact</div>
+        <div className="space-y-8">
+          <a className="group block border-b border-white/20 pb-6" href="mailto:info@pinnacledesignstudio.in">
+            <span className="meta block mb-3">Email</span>
+            <span className="flex items-center justify-between gap-4 text-xl text-white transition-colors group-hover:text-white/65 md:text-3xl">info@pinnacledesignstudio.in <ArrowUpRight size={20} /></span>
+          </a>
+          <a className="group block border-b border-white/20 pb-6" href="tel:+919505450230">
+            <span className="meta block mb-3">Phone</span>
+            <span className="flex items-center justify-between gap-4 text-xl text-white transition-colors group-hover:text-white/65 md:text-3xl">+91 95054 50230 <ArrowUpRight size={20} /></span>
+          </a>
+        </div>
+        <p className="mt-10 max-w-sm text-sm leading-relaxed text-white/45">New Delhi · Goa · Everywhere in between</p>
+      </div>
+    </section>
+  </main>;
+}

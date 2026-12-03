@@ -1,8 +1,9 @@
 export type Founder = { slug: string; name: string; role: string; description: string; image: string; link: string };
+
 export const founders: Founder[] = [
-  { slug: 'julian-croft', name: 'Julian Croft', role: 'Lighting Designer & Co-Founder', description: 'Shapes atmosphere through the quiet choreography of light.', image: '/founders/julian-croft.jpg', link: '/founders#julian-croft' },
-  { slug: 'marcus-thorne', name: 'Marcus Thorne', role: 'Master Craftsman & Co-Founder', description: 'Keeps material, hand, and time in the same conversation.', image: '/founders/marcus-thorne.jpg', link: '/founders#marcus-thorne' },
-  { slug: 'clara-sterling', name: 'Clara Sterling', role: 'Studio Director & Co-Founder', description: 'Builds the frameworks that let good ideas become precise work.', image: '/founders/clara-sterling.jpg', link: '/founders#clara-sterling' },
-  { slug: 'alexander-vance', name: 'Alexander Vance', role: 'Principal Architect & Co-Founder', description: 'Leads each project back to its essential spatial question.', image: '/founders/alexander-vance.jpg', link: '/founders#alexander-vance' },
-  { slug: 'elena-rostova', name: 'Elena Rostova', role: 'Lead Designer & Co-Founder', description: 'Finds the human scale inside every larger architectural gesture.', image: '/founders/elena-rostova.jpg', link: '/founders#elena-rostova' },
+  { slug: 'nikhil', name: 'Ar. Nikhil', role: 'Founder · Principal Architect', description: 'Leads the studio’s architectural direction with clarity, restraint, and close attention to place.', image: '/founders/julian-croft.jpg', link: '' },
+  { slug: 'manikanta', name: 'Ar. Manikanta', role: 'Founder · Design Director', description: 'Shapes each project through a balance of material precision and lived experience.', image: '/founders/marcus-thorne.jpg', link: '' },
+  { slug: 'jagruthi-reddy', name: 'Ar. Jagruthi Reddy', role: 'Founder · Interior Architect', description: 'Builds interiors around atmosphere, proportion, and the quiet rituals of everyday life.', image: '/founders/clara-sterling.jpg', link: '' },
+  { slug: 'deepak-santi', name: 'Ar. Deepak Santi', role: 'Founder · Project Architect', description: 'Carries ideas from first line to final detail with a rigorous respect for craft.', image: '/founders/alexander-vance.jpg', link: '' },
+  { slug: 'vijay-william', name: 'Ar. Vijay William', role: 'Founder · Landscape Architect', description: 'Connects buildings to their wider ground through climate, planting, and movement.', image: '/founders/elena-rostova.jpg', link: '' },
 ];

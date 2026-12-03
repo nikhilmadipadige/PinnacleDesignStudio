@@ -1502,19 +1502,6 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
   }, [items]);
 
 
-  const handleButtonClick = () => {
-    if (!activeItem?.link) return;
-    if (activeItem.link.startsWith("http")) {
-        window.open(activeItem.link, "_blank");
-    } else {
-        const hash = activeItem.link.split("#")[1];
-        const target = hash ? document.getElementById(hash) : null;
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-        else window.location.href = activeItem.link;
-    }
-  };
-
-
   return (
     <div className="relative w-full h-full">
         <canvas
@@ -1543,7 +1530,7 @@ active:cursor-grabbing"
             ${
                 isMoving
                  ? "opacity-0 pointer-events-none duration-[100ms]"
-                 : "opacity-100 pointer-events-auto duration-[500ms]"
+                 : "opacity-100 pointer-events-none duration-[500ms]"
             }
        `}
             >
@@ -1564,7 +1551,7 @@ active:cursor-grabbing"
             ${
                 isMoving
                  ? "opacity-0 pointer-events-none duration-[100ms]"
-                 : "opacity-100 pointer-events-auto duration-[500ms]"
+                 : "opacity-100 pointer-events-none duration-[500ms]"
             }
        `}
             >
@@ -1572,34 +1559,6 @@ active:cursor-grabbing"
             </p>
 
 
-            <div
-                onClick={handleButtonClick}
-                className={`
-            absolute
-            z-10
-
-                 w-[48px]
-                 h-[48px]
-                 grid
-                 place-items-center
-                 bg-transparent
-                 border
-                 border-white/60
-                 rounded-full
-                 cursor-pointer
-                 transition-all
-                 ease-[cubic-bezier(0.25,0.1,0.25,1.0)]
-                 ${
-                     isMoving
-                      ? "bottom-[-80px] opacity-0 pointer-events-none duration-[100ms] scale-0"
-                      : "bottom-8 right-8 opacity-100 pointer-events-auto duration-[500ms] scale-100"
-                 }
-            `}
-                 >
-                     <p className="select-none relative text-white top-[1px] text-[22px]">
-                      &#x2197;
-                     </p>
-                 </div>
             </>
            )}
        </div>
