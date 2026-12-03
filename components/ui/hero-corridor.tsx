@@ -46,6 +46,11 @@ export function HeroCorridor({
     [0, HERO_SCROLL_HEIGHT + 360],
     reduceMotion ? ["112%", "112%"] : ["152%", "100%"],
   )
+  const brandOpacity = useTransform(
+    scrollY,
+    reduceMotion ? [0, 1] : [HERO_SCROLL_HEIGHT * 0.78, HERO_SCROLL_HEIGHT],
+    reduceMotion ? [1, 1] : [0, 1],
+  )
   const clipPath = useMotionTemplate`polygon(${clipStart}% ${clipStart}%, ${clipEnd}% ${clipStart}%, ${clipEnd}% ${clipEnd}%, ${clipStart}% ${clipEnd}%)`
 
   return (
@@ -66,14 +71,10 @@ export function HeroCorridor({
               willChange: "background-size",
             }}
           />
-          <div className="absolute inset-0 bg-black/18" />
         </motion.div>
 
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.08)_0%,rgba(0,0,0,.02)_35%,rgba(0,0,0,.78)_100%)]" />
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-[linear-gradient(90deg,rgba(0,0,0,.48),transparent_55%)]" />
-
         <div className="container relative z-10 flex h-full items-end pb-24 pt-32 md:pb-28">
-          <div className="max-w-xl">
+          <motion.div className="max-w-xl" style={{ opacity: brandOpacity }}>
             <p className="eyebrow mb-5 text-white/65">{eyebrow}</p>
             <h1 className="display max-w-2xl text-6xl leading-[.86] tracking-[-.045em] md:text-[8.5rem]">
               {brand}
@@ -88,7 +89,7 @@ export function HeroCorridor({
               {cta.text}
               <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
-          </div>
+          </motion.div>
         </div>
 
         <div

@@ -1104,16 +1104,20 @@ private initTexture(): void {
     Promise.all(
         this.items.map(
             (item) =>
-              new Promise<HTMLImageElement>((resolve) => {
+              new Promise<HTMLImageElement | null>((resolve) => {
                const img = new Image();
-               img.crossOrigin = "anonymous";
+               img.decoding = "async";
                img.onload = () => resolve(img);
-               img.src = item.image;
+               img.onerror = () => resolve(null);
+               img.src = item.image.startsWith("/")
+                 ? item.image
+                 : new URL(item.image, window.location.href).href;
               })
         )
 
     ).then((images) => {
         images.forEach((img, i) => {
+          if (!img) return;
           const x = (i % this.atlasSize) * cellSize;
           const y = Math.floor(i / this.atlasSize) * cellSize;
           ctx.drawImage(img, x, y, cellSize, cellSize);
@@ -1129,7 +1133,9 @@ private initTexture(): void {
           gl.UNSIGNED_BYTE,
           canvas
         );
-        gl.generateMipmap(gl.TEXTURE_2D);
+        // The five-item atlas is 1536px square (not a power of two), so
+        // linear filtering with clamp-to-edge is the valid WebGL path.
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     });
 }
 
@@ -1518,7 +1524,7 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false })
         observer?.disconnect();
         sketch?.dispose();
     };
-  }, [items, autoRotate]);
+  }, [items]);
 
 
   return (
