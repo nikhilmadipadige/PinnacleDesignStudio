@@ -75,7 +75,7 @@ export function HeroCorridor({
 
         <div className="container relative z-10 flex h-full items-end pb-24 pt-32 md:pb-28">
           <motion.div className="max-w-xl" style={{ opacity: brandOpacity }}>
-            <p className="eyebrow mb-5 text-white/65">{eyebrow}</p>
+            <p className="eyebrow mb-5 inline-block bg-black px-3 py-2 text-white/65">{eyebrow}</p>
             <h1 className="display max-w-2xl text-6xl leading-[.86] tracking-[-.045em] md:text-[8.5rem]">
               {brand}
             </h1>

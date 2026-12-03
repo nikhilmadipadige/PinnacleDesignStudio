@@ -103,8 +103,8 @@ const minX = Math.min(0, vw - contentW)
 const minY = Math.min(0, vh - contentH)
 const startX = clamp(vw / 2 - centerX, minX, 0)
 const startY = clamp(vh / 2 - centerY, minY, 0)
-const titleSize = clamp(canvasW / (Math.max(titleLength, 4) * 0.9), 56,
-190)
+const titleSize = clamp(canvasW / (Math.max(titleLength, 4) * 1.15), 42,
+128)
 return { tiles, padX, padY, contentW, contentH, centerX, centerY, minX,
 minY, startX, startY, titleSize }
 }

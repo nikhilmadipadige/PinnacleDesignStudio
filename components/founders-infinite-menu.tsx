@@ -25,7 +25,7 @@ export function FoundersInfiniteMenu({ founders, className = '' }: { founders: F
 
   if (webgl2 === null) return <div className="h-[560px] animate-pulse bg-white/[0.03]" aria-hidden="true" />;
   if (!webgl2) return <FallbackFounders founders={founders} />;
-  return <div className={`relative h-[460px] w-full md:h-[540px] ${className}`}><InfiniteMenu items={items} autoRotate /></div>;
+  return <div className={`relative h-[460px] w-full md:h-[540px] ${className}`}><InfiniteMenu items={items} /></div>;
 }
 
 function FallbackFounders({ founders }: { founders: Founder[] }) {

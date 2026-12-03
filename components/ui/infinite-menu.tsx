@@ -871,7 +871,6 @@ private _frames = 0;
     private rafId: number | null = null;
     private stopped = false;
     private paused = false;
-    private autoRotate: boolean;
     private readonly onContextLost = (event: Event) => {
         event.preventDefault();
         this.stop();
@@ -906,10 +905,8 @@ public scaleFactor = 1.0;
         private items: MenuItem[],
         private onActiveItemChange: ActiveItemCallback,
         private onMovementChange: MovementChangeCallback,
-        autoRotate = false,
         onInit?: InitCallback
     ) {
-        this.autoRotate = autoRotate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         this.canvas.addEventListener("webglcontextlost", this.onContextLost, false);
         this.init(onInit);
 }
@@ -1199,23 +1196,6 @@ private initDiscInstances(count: number): void {
         if (!this.gl) return;
         this.control.update(deltaTime, this.TARGET_FRAME_DURATION);
 
-        // One full revolution takes 18 seconds, so the five founder faces
-        // naturally come forward at roughly 3.6-second intervals.
-        if (this.autoRotate && !this.control.isPointerDown) {
-            const autoRotation = quat.setAxisAngle(
-                quat.create(),
-                [0, 1, 0],
-                (deltaTime * Math.PI * 2) / 18000
-            );
-            this.control.orientation = quat.multiply(
-                quat.create(),
-                autoRotation,
-                this.control.orientation
-            );
-            quat.normalize(this.control.orientation, this.control.orientation);
-        }
-
-
         const positions = this.instancePositions.map((p) =>
         vec3.transformQuat(vec3.create(), p, this.control.orientation)
     );
@@ -1458,11 +1438,10 @@ const defaultItems: MenuItem[] = [
 
 interface InfiniteMenuProps {
      items?: MenuItem[];
-     autoRotate?: boolean;
 }
 
 
-const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false }) => {
+const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
      const canvasRef = useRef<HTMLCanvasElement | null>(
          null
      ) as MutableRefObject<HTMLCanvasElement | null>;
@@ -1478,7 +1457,7 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false })
 
 
          const handleActiveItem = (index: number) => {
-          if (!items.length || autoRotate) return;
+          if (!items.length) return;
           const itemIndex = index % items.length;
           setActiveItem(items[itemIndex]);
          };
@@ -1491,7 +1470,6 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false })
               handleActiveItem,
 
             setIsMoving,
-            autoRotate,
             (sk) => {
                 if (disposed) return;
                 sk.run();
@@ -1525,17 +1503,6 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false })
         sketch?.dispose();
     };
   }, [items]);
-
-  useEffect(() => {
-      if (!autoRotate || items.length < 2) return;
-      let index = 0;
-      const timer = window.setInterval(() => {
-          index = (index + 1) % items.length;
-          setActiveItem(items[index]);
-      }, 3500);
-      return () => window.clearInterval(timer);
-  }, [items]);
-
 
   return (
     <div className="relative w-full h-full">
