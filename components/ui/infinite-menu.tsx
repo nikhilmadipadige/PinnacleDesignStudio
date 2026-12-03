@@ -784,7 +784,6 @@ private project(pos: vec2): vec3 {
 
 interface MenuItem {
     image: string;
-    link: string;
     title: string;
     description: string;
 }
@@ -872,6 +871,7 @@ private _frames = 0;
     private rafId: number | null = null;
     private stopped = false;
     private paused = false;
+    private autoRotate: boolean;
     private readonly onContextLost = (event: Event) => {
         event.preventDefault();
         this.stop();
@@ -901,15 +901,17 @@ public smoothRotationVelocity = 0;
 public scaleFactor = 1.0;
 
 
-constructor(
-    private canvas: HTMLCanvasElement,
-    private items: MenuItem[],
-    private onActiveItemChange: ActiveItemCallback,
-    private onMovementChange: MovementChangeCallback,
-    onInit?: InitCallback
-) {
-    this.canvas.addEventListener("webglcontextlost", this.onContextLost, false);
-    this.init(onInit);
+    constructor(
+        private canvas: HTMLCanvasElement,
+        private items: MenuItem[],
+        private onActiveItemChange: ActiveItemCallback,
+        private onMovementChange: MovementChangeCallback,
+        autoRotate = false,
+        onInit?: InitCallback
+    ) {
+        this.autoRotate = autoRotate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        this.canvas.addEventListener("webglcontextlost", this.onContextLost, false);
+        this.init(onInit);
 }
 
 
@@ -1187,12 +1189,28 @@ private initDiscInstances(count: number): void {
 }
 
 
-private animate(deltaTime: number): void {
-    if (!this.gl) return;
-    this.control.update(deltaTime, this.TARGET_FRAME_DURATION);
+    private animate(deltaTime: number): void {
+        if (!this.gl) return;
+        this.control.update(deltaTime, this.TARGET_FRAME_DURATION);
+
+        // One full revolution takes 18 seconds, so the five founder faces
+        // naturally come forward at roughly 3.6-second intervals.
+        if (this.autoRotate && !this.control.isPointerDown) {
+            const autoRotation = quat.setAxisAngle(
+                quat.create(),
+                [0, 1, 0],
+                (deltaTime * Math.PI * 2) / 18000
+            );
+            this.control.orientation = quat.multiply(
+                quat.create(),
+                autoRotation,
+                this.control.orientation
+            );
+            quat.normalize(this.control.orientation, this.control.orientation);
+        }
 
 
-    const positions = this.instancePositions.map((p) =>
+        const positions = this.instancePositions.map((p) =>
         vec3.transformQuat(vec3.create(), p, this.control.orientation)
     );
     const scale = 0.25;
@@ -1426,7 +1444,6 @@ private findNearestVertexIndex(): number {
 const defaultItems: MenuItem[] = [
      {
          image: "https://picsum.photos/900/900?grayscale",
-         link: "https://google.com/",
          title: "",
          description: "",
      },
@@ -1435,10 +1452,11 @@ const defaultItems: MenuItem[] = [
 
 interface InfiniteMenuProps {
      items?: MenuItem[];
+     autoRotate?: boolean;
 }
 
 
-const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
+const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotate = false }) => {
      const canvasRef = useRef<HTMLCanvasElement | null>(
          null
      ) as MutableRefObject<HTMLCanvasElement | null>;
@@ -1467,6 +1485,7 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
               handleActiveItem,
 
             setIsMoving,
+            autoRotate,
             (sk) => {
                 if (disposed) return;
                 sk.run();
@@ -1499,7 +1518,7 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
         observer?.disconnect();
         sketch?.dispose();
     };
-  }, [items]);
+  }, [items, autoRotate]);
 
 
   return (

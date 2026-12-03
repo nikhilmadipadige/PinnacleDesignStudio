@@ -19,14 +19,13 @@ export function FoundersInfiniteMenu({ founders, className = '' }: { founders: F
 
   const items = useMemo(() => founders.map((founder) => ({
     image: founder.image,
-    link: founder.link,
     title: founder.name,
     description: founder.role,
   })), [founders]);
 
   if (webgl2 === null) return <div className="h-[560px] animate-pulse bg-white/[0.03]" aria-hidden="true" />;
   if (!webgl2) return <FallbackFounders founders={founders} />;
-  return <div className={`relative h-[460px] w-full md:h-[540px] ${className}`}><InfiniteMenu items={items} /></div>;
+  return <div className={`relative h-[460px] w-full md:h-[540px] ${className}`}><InfiniteMenu items={items} autoRotate /></div>;
 }
 
 function FallbackFounders({ founders }: { founders: Founder[] }) {
