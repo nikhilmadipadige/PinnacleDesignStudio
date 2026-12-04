@@ -56,8 +56,35 @@ rank: number
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a,
 v))
 const EASE = [0.22, 1, 0.36, 1] as const
+
+function sanitizeImages(images: GalleryImage[]): GalleryImage[] {
+return images
+.filter((img) => !!img && typeof img.src === "string" && img.src.length > 0)
+.map((img) => {
+const w = Number(img.width)
+const h = Number(img.height)
+const ok = Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0
+return { ...img, alt: img.alt || "", width: ok ? w : 1600, height: ok ? h : 1200 }
+})
+}
+
+function wrapTitle(title: string, maxChars: number): string[] {
+const lines: string[] = []
+let line = ""
+for (const word of title.trim().split(/\s+/)) {
+if (line && (line + " " + word).length > maxChars) {
+lines.push(line)
+line = word
+} else {
+line = line ? line + " " + word : word
+}
+}
+if (line) lines.push(line)
+return lines
+}
+
 function computeLayout(images: GalleryImage[], vw: number, vh: number,
-titleLength: number) {
+title: string) {
 const mobile = vw < 768
 const n = images.length
 const cols = mobile ? 3 : clamp(Math.ceil(n / 3), 3, 5)
@@ -103,10 +130,16 @@ const minX = Math.min(0, vw - contentW)
 const minY = Math.min(0, vh - contentH)
 const startX = clamp(vw / 2 - centerX, minX, 0)
 const startY = clamp(vh / 2 - centerY, minY, 0)
-const titleSize = clamp(canvasW / (Math.max(titleLength, 4) * 1.15), 42,
-128)
+const titleLines = wrapTitle(title, mobile ? 11 : 60)
+const longest = Math.max(4, ...titleLines.map((line) => line.length))
+const ADVANCE = 0.84
+const titleSize = clamp(
+Math.min((canvasW / (longest * ADVANCE)) * 0.95, (vw * 0.88) / (longest * ADVANCE)),
+28,
+190,
+)
 return { tiles, padX, padY, contentW, contentH, centerX, centerY, minX,
-minY, startX, startY, titleSize }
+minY, startX, startY, titleSize, titleLines }
 }
 function useViewport() {
 const [vp, setVp] = useState({ w: 0, h: 0 })
@@ -145,17 +178,27 @@ dragging: boolean
 running: boolean
 last: number
 }
-export function ProjectGallery({ project }: { project: GalleryProject }) {
-const { title, summary, description, meta, images, pdfHref, next } =
-project
+export function ProjectGallery({
+project,
+unoptimized = true,
+}: {
+project: GalleryProject
+unoptimized?: boolean
+}) {
+const { title, summary, description, meta, pdfHref, next } = project
+const images = useMemo(() => sanitizeImages(project.images), [project.images])
+const [failed, setFailed] = useState<Set<number>>(() => new Set())
+const markFailed = (index: number, src: string) => {
+console.warn("[ProjectGallery] image failed to load:", src)
+setFailed((prev) => new Set(prev).add(index))
+}
 const reduce = useReducedMotion()
 const reduceRef = useRef(false)
 reduceRef.current = !!reduce
 const vp = useViewport()
 const layout = useMemo(
-() => (vp.w > 0 ? computeLayout(images, vp.w, vp.h, title.length) :
-null),
-[images, vp.w, vp.h, title.length],
+() => (vp.w > 0 ? computeLayout(images, vp.w, vp.h, title) : null),
+[images, vp.w, vp.h, title],
 )
 const [phase, setPhase] = useState<Phase>("title")
 const phaseRef = useRef<Phase>("title")
@@ -172,6 +215,7 @@ const chipRef = useRef<HTMLDivElement>(null)
 const tileEls = useRef<(HTMLDivElement | null)[]>([])
 const suppressClick = useRef(false)
 const kickRef = useRef<() => void>(() => {})
+const skipRef = useRef<() => void>(() => {})
 const s = useRef<PanState>({
 x: 0, y: 0, tx: 0, ty: 0, minX: 0, minY: 0, startX: 0, startY: 0,
 depths: [], mx: 0, my: 0, mouse: false, dragging: false, running: false,
@@ -194,6 +238,13 @@ clearTimeout(t1)
 clearTimeout(t2)
 }
 }, [hasLayout, reduce])
+
+skipRef.current = () => {
+if (phaseRef.current !== "title") return
+setPhase("camera")
+setTimeout(() => setPhase("ready"), 2400)
+}
+
 /* ---------- apply the pan position to the DOM (no React state per frame)
 ---------- */
 const apply = useCallback(() => {
@@ -305,10 +356,7 @@ if (chipRef.current) chipRef.current.style.opacity = "0"
 }
 const onDown = (e: PointerEvent) => {
 if (e.button !== 0) return
-if (phaseRef.current === "title") {
-setPhase("ready")
-phaseRef.current = "ready"
-}
+skipRef.current()
 if (phaseRef.current !== "ready" || lightboxOpen.current) return
 suppressClick.current = false
 const startX = e.clientX
@@ -462,21 +510,25 @@ transition={{ duration: reduce ? 0 : 1.4, ease: "easeInOut"
 }}
 >
 <div
-className="flex whitespace-nowrap font-serif uppercase text-neutral-300"
-style={{ fontSize: layout.titleSize, lineHeight: 1,
+className="font-serif uppercase text-neutral-300"
+style={{ fontSize: layout.titleSize, lineHeight: 1.05,
 letterSpacing: "0.12em" }}
 >
-{Array.from(title).map((ch, i) => (
+{layout.titleLines.map((line, li) => (
+<div key={li} className="flex justify-center whitespace-nowrap">
+{Array.from(line).map((ch, i) => (
 <motion.span
 key={i}
 className="inline-block"
 initial={reduce ? false : { opacity: 0, y: 36 }}
 animate={{ opacity: 1, y: 0 }}
-transition={{ duration: 0.9, delay: 0.25 + i * 0.045,
+transition={{ duration: 0.9, delay: 0.25 + (li * 9 + i) * 0.045,
 ease: EASE }}
 >
 {ch === " " ? "\u00A0" : ch}
 </motion.span>
+))}
+</div>
 ))}
 </div>
 {summary ? (
@@ -527,16 +579,23 @@ ease: EASE,
 onClick={(e) => openLightbox(t.index, e.currentTarget)}
 onFocus={() => focusTile(t)}
 >
+{failed.has(t.index) ? (
+<span className="absolute inset-0 flex items-center justify-center bg-neutral-900 text-xs text-neutral-500">
+Image unavailable
+</span>
+) : (
 <Image
 src={img.src}
 alt=""
 fill
 sizes="(max-width: 767px) 62vw, 26vw"
-quality={75}
 priority={t.rank < 6}
+unoptimized={unoptimized}
 draggable={false}
+onError={() => markFailed(t.index, img.src)}
 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
 />
+)}
 </motion.button>
 </div>
 )
@@ -590,7 +649,7 @@ style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))"
 <span className="hidden md:inline">Move your cursor to explore ·
 Click a picture to enlarge</span>
 <span className="md:hidden">Drag to explore · Tap a picture</span>
-<span className="text-neutral-300">{title}</span>
+<span className="ml-4 max-w-[55%] truncate text-right text-neutral-300">{title}</span>
 </motion.div>
 {/* Intro: tap to skip */}
 {phase === "title" && (
@@ -615,6 +674,7 @@ onClose={() => setInfoOpen(false)}
 {lightbox && (
 <Lightbox
 images={images}
+unoptimized={unoptimized}
 index={lightbox.index}
 origin={lightbox.rect}
 onIndex={(i) => setLightbox((l) => (l ? { ...l, index: i } : l))}
@@ -716,12 +776,14 @@ className="mt-10 flex items-center justify-between border-t border-white/10 pt-6
 /* ------------------------------------------------------------------ */
 function Lightbox({
 images,
+unoptimized,
 index,
 origin,
 onIndex,
 onClose,
 }: {
 images: GalleryImage[]
+unoptimized: boolean
 index: number
 origin: Rect | null
 onIndex: (i: number) => void
@@ -732,6 +794,7 @@ const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight
 const [entered, setEntered] = useState(false)
 const closeRef = useRef<HTMLButtonElement>(null)
 const swipeStart = useRef<number | null>(null)
+const [broken, setBroken] = useState<Set<number>>(() => new Set())
 const n = images.length
 useEffect(() => {
 setEntered(true)
@@ -745,6 +808,7 @@ const go = useCallback((dir: 1 | -1) => onIndex((index + dir + n) % n),
 [index, n, onIndex])
 useEffect(() => {
 const onKey = (e: KeyboardEvent) => {
+if (e.key === "Escape") onClose()
 if (e.key === "ArrowRight") go(1)
 if (e.key === "ArrowLeft") go(-1)
 }
@@ -792,16 +856,26 @@ animate={{ ...final, opacity: 1 }}
 exit={{ opacity: 0 }}
 transition={{ duration: 0.65, ease: EASE }}
 >
+{broken.has(index) ? (
+<span className="absolute inset-0 flex items-center justify-center bg-neutral-900 text-sm text-neutral-500">
+Image unavailable
+</span>
+) : (
 <Image
 src={img.src}
 alt={img.alt}
 fill
 sizes="100vw"
-quality={85}
 priority
+unoptimized={unoptimized}
 draggable={false}
+onError={() => {
+console.warn("[ProjectGallery] lightbox image failed to load:", img.src)
+setBroken((prev) => new Set(prev).add(index))
+}}
 className="object-cover"
 />
+)}
 </motion.div>
 </AnimatePresence>
 <button

@@ -26,41 +26,70 @@ export type Project = {
   pdfHref?: string;
 };
 
-const imageDimensions: Record<string, { width: number; height: number }> = {
-  flat: { width: 3840, height: 2160 },
-  flatCover: { width: 2336, height: 1080 },
-  gadia: { width: 2400, height: 1600 },
-  revive: { width: 3840, height: 2160 },
-  pottel: { width: 3840, height: 2160 },
-  umaLandscape: { width: 5712, height: 4284 },
-  umaLandscapeSmall: { width: 4032, height: 3024 },
-  umaPortrait: { width: 3024, height: 4032 },
-};
+const flatImages: GalleryImageRecord[] = [
+  { src: '/projects/flat-301/01.webp', alt: 'FLAT 301 interior — view 1', width: 1800, height: 832 },
+  { src: '/projects/flat-301/02.webp', alt: 'FLAT 301 interior — view 2', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/03.webp', alt: 'FLAT 301 interior — view 3', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/04.webp', alt: 'FLAT 301 interior — view 4', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/05.webp', alt: 'FLAT 301 interior — view 5', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/06.webp', alt: 'FLAT 301 interior — view 6', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/07.webp', alt: 'FLAT 301 interior — view 7', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/08.webp', alt: 'FLAT 301 interior — view 8', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/09.webp', alt: 'FLAT 301 interior — view 9', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/10.webp', alt: 'FLAT 301 interior — view 10', width: 1800, height: 1013 },
+];
 
-function localImages(slug: string, count: number, dimensions: { width: number; height: number }, alt: string, firstDimensions = dimensions): GalleryImageRecord[] {
-  return Array.from({ length: count }, (_, index) => {
-    const number = String(index + 1).padStart(2, '0');
-    const extension = slug === 'gadia-nivas' || slug === 'mr-uma' ? 'jpg' : 'png';
-    const size = index === 0 ? firstDimensions : dimensions;
-    return {
-      src: `/projects/${slug}/${number}.${extension}`,
-      alt: `${alt} — view ${index + 1}`,
-      width: size.width,
-      height: size.height,
-    };
-  });
-}
+const gadiaImages: GalleryImageRecord[] = [
+  { src: '/projects/gadia-nivas/01.webp', alt: 'Gadia Nivas interior — view 1', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/02.webp', alt: 'Gadia Nivas interior — view 2', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/03.webp', alt: 'Gadia Nivas interior — view 3', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/04.webp', alt: 'Gadia Nivas interior — view 4', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/05.webp', alt: 'Gadia Nivas interior — view 5', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/06.webp', alt: 'Gadia Nivas interior — view 6', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/07.webp', alt: 'Gadia Nivas interior — view 7', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/08.webp', alt: 'Gadia Nivas interior — view 8', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/09.webp', alt: 'Gadia Nivas interior — view 9', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/10.webp', alt: 'Gadia Nivas interior — view 10', width: 1800, height: 1200 },
+];
 
-const flatImages = localImages('flat-301', 10, imageDimensions.flat, 'FLAT 301 interior', imageDimensions.flatCover);
-const gadiaImages = localImages('gadia-nivas', 10, imageDimensions.gadia, 'Gadia Nivas interior');
-const reviveImages = localImages('revive-25', 10, imageDimensions.revive, 'Revive-25 interior');
-const pottelImages = localImages('mr-pottel-great-meat-mate', 10, imageDimensions.pottel, 'Mr. Pottel — Great Meat Mate interior');
-const umaImages = [
-  ...localImages('mr-uma', 4, imageDimensions.umaLandscape, 'Mr. Uma interior'),
-  ...localImages('mr-uma', 1, imageDimensions.umaLandscapeSmall, 'Mr. Uma interior').map((image, index) => ({ ...image, src: '/projects/mr-uma/06.jpg', alt: 'Mr. Uma interior — view 5' })),
-  ...localImages('mr-uma', 3, imageDimensions.umaLandscapeSmall, 'Mr. Uma interior').map((image, index) => ({ ...image, src: `/projects/mr-uma/${String(index + 6).padStart(2, '0')}.jpg`, alt: `Mr. Uma interior — view ${index + 6}` })),
-  { src: '/projects/mr-uma/09.jpg', alt: 'Mr. Uma interior — view 9', ...imageDimensions.umaPortrait },
-  { src: '/projects/mr-uma/10.jpg', alt: 'Mr. Uma interior — view 10', ...imageDimensions.umaLandscape },
+const reviveImages: GalleryImageRecord[] = [
+  { src: '/projects/revive-25/01.webp', alt: 'Revive-25 interior — view 1', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/02.webp', alt: 'Revive-25 interior — view 2', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/03.webp', alt: 'Revive-25 interior — view 3', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/04.webp', alt: 'Revive-25 interior — view 4', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/05.webp', alt: 'Revive-25 interior — view 5', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/06.webp', alt: 'Revive-25 interior — view 6', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/07.webp', alt: 'Revive-25 interior — view 7', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/08.webp', alt: 'Revive-25 interior — view 8', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/09.webp', alt: 'Revive-25 interior — view 9', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/10.webp', alt: 'Revive-25 interior — view 10', width: 1800, height: 1013 },
+];
+
+const umaImages: GalleryImageRecord[] = [
+  { src: '/projects/mr-uma/01.webp', alt: 'Mr. Uma interior — view 1', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/02.webp', alt: 'Mr. Uma interior — view 2', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/03.webp', alt: 'Mr. Uma interior — view 3', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/04.webp', alt: 'Mr. Uma interior — view 4', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/05.webp', alt: 'Mr. Uma interior — view 5', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/06.webp', alt: 'Mr. Uma interior — view 6', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/07.webp', alt: 'Mr. Uma interior — view 7', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/08.webp', alt: 'Mr. Uma interior — view 8', width: 1350, height: 1800 },
+  { src: '/projects/mr-uma/09.webp', alt: 'Mr. Uma interior — view 9', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/10.webp', alt: 'Mr. Uma interior — view 10', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/11.webp', alt: 'Mr. Uma interior — view 11', width: 1800, height: 1350 },
+];
+
+const pottelImages: GalleryImageRecord[] = [
+  { src: '/projects/mr-pottel-great-meat-mate/01.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 1', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/02.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 2', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/03.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 3', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/04.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 4', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/05.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 5', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/06.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 6', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/07.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 7', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/08.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 8', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/09.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 9', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/10.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 10', width: 1800, height: 1013 },
 ];
 
 function record(args: Omit<Project, 'excerpt' | 'story' | 'image' | 'gallery'> & { cover: string; excerpt: string; story: string }): Project {
