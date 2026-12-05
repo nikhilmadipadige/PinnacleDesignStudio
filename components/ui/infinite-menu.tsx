@@ -880,6 +880,30 @@ private _frames = 0;
 private TARGET_FRAME_DURATION = 1000 / 60;
 private SPHERE_RADIUS = 2;
 
+    /** Vertex the sphere is being turned towards by the auto-rotate (null = nothing in progress). */
+    private autoTarget: number | null = null;
+
+    /** Turn the sphere to the next founder. Called by a timer; ignored while the visitor is dragging. */
+    public advance(): void {
+      if (!this.control || this.control.isPointerDown || this.autoTarget !== null) return;
+      const n = Math.max(1, this.items.length);
+      const current = this.findNearestVertexIndex() % n;
+      const wanted = (current + 1) % n;
+      const inverse = quat.conjugate(quat.create(), this.control.orientation);
+      const front = vec3.transformQuat(vec3.create(), this.control.snapDirection, inverse);
+      let best = -1;
+      let bestDot = -2;
+      for (let i = 0; i < this.instancePositions.length; i++) {
+        if (i % n !== wanted) continue;
+        const d = vec3.dot(front, vec3.normalize(vec3.create(), this.instancePositions[i]));
+        if (d > bestDot) {
+          bestDot = d;
+          best = i;
+        }
+      }
+      if (best >= 0) this.autoTarget = best;
+    }
+
 public camera: Camera = {
     matrix: mat4.create(),
     near: 0.1,
@@ -1374,16 +1398,24 @@ private onControlUpdate(deltaTime: number): void {
     }
 
 
-    if (!this.control.isPointerDown) {
-        const nearestVertexIndex = this.findNearestVertexIndex();
-        const itemIndex = nearestVertexIndex % Math.max(1, this.items.length);
-        this.onActiveItemChange(itemIndex);
-        const snapDirection = vec3.normalize(
-            vec3.create(),
-            this.getVertexWorldPosition(nearestVertexIndex)
-        );
-        this.control.snapTargetDirection = snapDirection;
-    } else {
+         if (!this.control.isPointerDown) {
+           const nearestVertexIndex = this.findNearestVertexIndex();
+           const itemIndex = nearestVertexIndex % Math.max(1, this.items.length);
+           this.onActiveItemChange(itemIndex);
+           // The auto-rotate is finished once the target vertex is the nearest one.
+          if (this.autoTarget !== null && nearestVertexIndex === this.autoTarget) {
+            this.autoTarget = null;
+           }
+           const targetIndex = this.autoTarget ?? nearestVertexIndex;
+           const snapDirection = vec3.normalize(
+             vec3.create(),
+             this.getVertexWorldPosition(targetIndex)
+           );
+           this.control.snapTargetDirection = snapDirection;
+           // Pull the camera back a little while the sphere turns on its own.
+           if (this.autoTarget !== null) cameraTargetZ += 2.2;
+         } else {
+           this.autoTarget = null;
         cameraTargetZ += this.control.rotationVelocity * 80 + 2.5;
         damping = 7 / timeScale;
     }
@@ -1438,10 +1470,12 @@ const defaultItems: MenuItem[] = [
 
 interface InfiniteMenuProps {
      items?: MenuItem[];
+     /** Turn to the next item by itself every N milliseconds (0 = off). */
+     autoRotateMs?: number;
 }
 
 
-const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
+const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotateMs = 0 }) => {
      const canvasRef = useRef<HTMLCanvasElement | null>(
          null
      ) as MutableRefObject<HTMLCanvasElement | null>;
@@ -1495,14 +1529,41 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [] }) => {
     window.addEventListener("resize", handleResize);
     handleResize();
 
+      // Auto-rotate: show the next founder every few seconds (not while the visitor is touching the globe, not while it is off-screen, and not with "reduce motion").
+      let timer: ReturnType<typeof setInterval> | undefined;
+      let autoRotateObserver: IntersectionObserver | undefined;
+      let lastInteraction = 0;
+      let visible = true;
+      const markInteraction = () => {
+        lastInteraction = performance.now();
+      };
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canvas && sketch && autoRotateMs > 0 && !reduceMotion) {
+        canvas.addEventListener("pointerdown", markInteraction);
+        canvas.addEventListener("pointerup", markInteraction);
+        autoRotateObserver = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+        });
+        autoRotateObserver.observe(canvas);
+        timer = setInterval(() => {
+          if (!visible || document.hidden) return;
+          if (performance.now() - lastInteraction < autoRotateMs) return;
+          sketch?.advance();
+        }, autoRotateMs);
+      }
+
 
     return () => {
         disposed = true;
         window.removeEventListener("resize", handleResize);
+        if (timer) clearInterval(timer);
         observer?.disconnect();
+        canvas?.removeEventListener("pointerdown", markInteraction);
+        canvas?.removeEventListener("pointerup", markInteraction);
+        autoRotateObserver?.disconnect();
         sketch?.dispose();
     };
-  }, [items]);
+  }, [items, autoRotateMs]);
 
   return (
     <div className="relative w-full h-full">
