@@ -1,6 +1,7 @@
 "use client";
 import { FC, useRef, useState, useEffect, MutableRefObject } from "react";
 import { mat4, quat, vec2, vec3 } from "gl-matrix";
+import { ArrowUpRight } from "lucide-react";
 
 
 const discVertShaderSource = `#version 300 es
@@ -625,7 +626,7 @@ class ArcballControl {
         canvas.addEventListener("pointerleave", this.onPointerLeave);
         canvas.addEventListener("pointercancel", this.onPointerCancel);
         canvas.addEventListener("pointermove", this.onPointerMove);
-        canvas.style.touchAction = "pan-y";
+        canvas.style.touchAction = "none";
     }
 
     public dispose(): void {
@@ -786,6 +787,7 @@ interface MenuItem {
     image: string;
     title: string;
     description: string;
+    link?: string;
 }
 
 
@@ -1361,7 +1363,7 @@ private updateProjectionMatrix(): void {
     if (!this.gl) return;
     const canvasEl = this.gl.canvas as HTMLCanvasElement;
     this.camera.aspect = canvasEl.clientWidth / canvasEl.clientHeight;
-    const height = this.SPHERE_RADIUS * 0.35;
+    const height = this.SPHERE_RADIUS * (window.innerWidth < 768 ? 0.41 : 0.35);
     const distance = this.camera.position[2];
     if (this.camera.aspect > 1) {
         this.camera.fov = 2 * Math.atan(height / distance);
@@ -1581,9 +1583,11 @@ active:cursor-grabbing"
                   className={`
                  select-none
                  absolute
+                 hidden
                  font-black
                  text-4xl
                  leading-none
+                 md:block
                  md:text-6xl
 
             left-8
@@ -1605,10 +1609,12 @@ active:cursor-grabbing"
                 className={`
             select-none
             absolute
+            hidden
             max-w-[24ch]
             text-sm
             left-8
             bottom-10
+            md:block
             transition-all
             ease-[cubic-bezier(0.25,0.1,0.25,1.0)]
             ${
@@ -1621,6 +1627,31 @@ active:cursor-grabbing"
                 {activeItem.description}
             </p>
 
+            <div
+              className={`absolute left-4 bottom-4 z-[6] max-w-[62%] select-none md:hidden transition-all ease-[cubic-bezier(0.25,0.1,0.25,1.0)] ${
+                isMoving
+                  ? "opacity-0 pointer-events-none duration-[100ms]"
+                  : "opacity-100 pointer-events-none duration-[500ms]"
+              }`}
+            >
+              <h2 className="truncate text-[1.05rem] leading-tight font-black">
+                {activeItem.title}
+              </h2>
+              <p className="mt-1 truncate text-[9px] uppercase tracking-[0.16em]">
+                {activeItem.description}
+              </p>
+            </div>
+            <a
+              href={activeItem.link ?? "#founders"}
+              aria-label={`Go to ${activeItem.title}`}
+              className={`absolute right-4 bottom-4 z-[6] flex size-9 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white md:hidden transition-all ease-[cubic-bezier(0.25,0.1,0.25,1.0)] ${
+                isMoving
+                  ? "opacity-0 pointer-events-none duration-[100ms]"
+                  : "opacity-100 duration-[500ms]"
+              }`}
+            >
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
 
             </>
            )}

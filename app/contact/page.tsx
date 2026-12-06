@@ -29,6 +29,10 @@ export default function ContactPage() {
           </a>
         </div>
         <p className="mt-10 max-w-sm text-sm leading-relaxed text-white/45">Hyderabad, Telangana - India</p>
+        <div className="mt-8 flex flex-wrap gap-7">
+          <a href="https://www.instagram.com/pinnacledesignstudio_" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on Instagram" className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">Instagram <ArrowUpRight size={14} /></a>
+          <a href="https://www.youtube.com/@pinnacle_studio" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on YouTube" className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">YouTube <ArrowUpRight size={14} /></a>
+        </div>
       </div>
     </section>
   </main>;

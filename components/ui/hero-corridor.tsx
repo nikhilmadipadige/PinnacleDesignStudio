@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 interface HeroCorridorProps {
   /** Image paths. Portrait-friendly photos work best (cropped to 3:4). Cycled if fewer than 12. */
@@ -174,30 +174,6 @@ const css = `
   background-color: #3a3a3a;
   border-color: rgba(255, 255, 255, 0.4);
   outline: none;
-}
-.pinnacle-hero .pinnacle-scroll {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  transform: translateX(-50%);
-  color: #707070;
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-.pinnacle-hero .pinnacle-scroll svg { animation: pinnacle-nudge 2.2s ease-in-out infinite; }
-@keyframes pinnacle-nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pinnacle-hero .pinnacle-scroll svg { animation: none; }
 }
 /* iOS WebKit flattens nested 3D when an ancestor uses overflow: hidden. */
 @supports (-webkit-touch-callout: none) {
@@ -394,10 +370,6 @@ export function HeroCorridor({
         </Link>
       </div>
 
-      <div className="pinnacle-scroll" aria-hidden="true">
-        <ArrowDown size={16} />
-        <span>Scroll</span>
-      </div>
     </section>
   )
 }

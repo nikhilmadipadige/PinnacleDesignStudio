@@ -45,14 +45,16 @@ function GlobeGlow() {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: "radial-gradient(42% 38% at 50% 50%, rgba(40,90,255,0.1), rgba(40,90,255,0.035) 45%, rgba(40,90,255,0) 72%)",
+          backgroundImage:
+            "radial-gradient(60% 55% at 50% 50%, rgba(40,90,255,0.34), rgba(40,90,255,0.12) 45%, rgba(40,90,255,0) 72%)",
         }}
       />
       {/* Slowly turning spectrum beams (blurred once, then only rotated) */}
       <div
-        className="globe-prism absolute left-1/2 top-1/2 h-[115%] w-[115%] -translate-x-1/2 -translate-y-1/2 blur-[42px] md:blur-[64px]"
+        className="globe-prism absolute left-1/2 top-1/2 h-[150%] w-[150%] -translate-x-1/2 -translate-y-1/2 blur-[28px] md:blur-[44px]"
         style={{
-          backgroundImage: "conic-gradient(from 200deg at 50% 50%, rgba(0,0,0,0) 0deg, rgba(60,220,255,0.035) 45deg, rgba(90,160,255,0.06) 75deg, rgba(110,120,255,0.05) 100deg, rgba(170,110,255,0.04) 125deg, rgba(0,0,0,0) 165deg, rgba(0,0,0,0) 360deg)",
+          backgroundImage:
+            "conic-gradient(from 200deg at 50% 50%, rgba(0,0,0,0) 0deg, rgba(60,220,255,0.22) 45deg, rgba(90,160,255,0.38) 75deg, rgba(110,120,255,0.34) 100deg, rgba(170,110,255,0.26) 125deg, rgba(0,0,0,0) 165deg, rgba(0,0,0,0) 360deg)",
         }}
       />
     </div>
@@ -74,24 +76,44 @@ export function FoundersSection({
   }))
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative w-full scroll-mt-24 bg-[#0a0a0a] px-4 py-20 text-white md:px-8 md:py-28", className)}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={cn("relative w-full scroll-mt-24 bg-[#0a0a0a] px-4 py-20 text-white md:px-8 md:py-28", className)}
+    >
       <div className="mx-auto max-w-[1200px] text-center">
         <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-500">Our founders</p>
-        <h2 id={`${id}-title`} className={cn("mt-4 text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em]", headingClassName)}>
+        <h2
+          id={`${id}-title`}
+          className={cn("mt-4 text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.02em]", headingClassName)}
+        >
           The visionaries behind Pinnacle Design Studio
         </h2>
-        <p className="mx-auto mt-5 max-w-[48ch] text-sm leading-relaxed text-neutral-400">Drag the sphere to explore the leadership team steering our spatial architecture.</p>
+        <p className="mx-auto mt-5 max-w-[48ch] text-sm leading-relaxed text-neutral-400">
+          Drag the sphere to explore the leadership team steering our spatial architecture.
+        </p>
       </div>
 
-      {/* Sized for the best result: a square on phones, a wide stage on desktop */}
-      <div className="relative isolate mx-auto mt-10 h-[min(92vw,520px)] w-full max-w-[1200px] overflow-hidden rounded-2xl border border-white/10 bg-black md:mt-14 md:h-[clamp(480px,70svh,700px)]">
+      {/* Sized for the best result: a little taller than wide on phones (room for the caption), a wide stage on desktop */}
+      <div className="relative isolate mx-auto mt-10 h-[min(108vw,560px)] w-full max-w-[1200px] overflow-hidden rounded-2xl border border-white/10 bg-black md:mt-14 md:h-[clamp(480px,70svh,700px)]">
         <InfiniteMenu items={items} autoRotateMs={autoRotateMs} />
         <GlobeGlow />
+        {/*
+          Phones only: the globe takes every touch (touch-action none) so a drag always turns it.
+          These two thin strips at the very top and bottom of the card are scroll handles, so a
+          visitor can always scroll the page past the globe by swiping from the card's edge.
+        */}
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 z-[5] h-7 md:hidden" style={{ touchAction: "pan-y" }} />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-[5] h-3 md:hidden" style={{ touchAction: "pan-y" }} />
       </div>
 
       {/* Names as plain text for screen readers and search engines */}
       <ul className="sr-only">
-        {founders.map((f) => <li key={f.slug} id={f.slug}>{f.name}, {f.role}</li>)}
+        {founders.map((f) => (
+          <li key={f.slug} id={f.slug}>
+            {f.name}, {f.role}
+          </li>
+        ))}
       </ul>
     </section>
   )
