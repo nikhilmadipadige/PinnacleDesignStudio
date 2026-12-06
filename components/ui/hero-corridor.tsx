@@ -94,14 +94,14 @@ const css = `
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 22%;
-  z-index: 40;
+  z-index: 10;
   pointer-events: none;
   background: linear-gradient(to bottom, rgba(10,10,10,0), #0a0a0a);
 }
 .pinnacle-hero .pinnacle-content {
   position: absolute;
   inset: 0;
-  z-index: 50;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -179,7 +179,7 @@ const css = `
   position: absolute;
   bottom: 2rem;
   left: 50%;
-  z-index: 50;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -349,7 +349,7 @@ export function HeroCorridor({
   return (
     <section
       ref={rootRef}
-      className="pinnacle-hero"
+      className="pinnacle-hero isolate"
       data-ready="false"
       aria-label="Pinnacle Design Studio"
     >

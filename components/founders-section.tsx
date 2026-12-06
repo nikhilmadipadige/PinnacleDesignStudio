@@ -45,14 +45,14 @@ function GlobeGlow() {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: "radial-gradient(60% 55% at 50% 50%, rgba(40,90,255,0.34), rgba(40,90,255,0.12) 45%, rgba(40,90,255,0) 72%)",
+          backgroundImage: "radial-gradient(42% 38% at 50% 50%, rgba(40,90,255,0.1), rgba(40,90,255,0.035) 45%, rgba(40,90,255,0) 72%)",
         }}
       />
       {/* Slowly turning spectrum beams (blurred once, then only rotated) */}
       <div
-        className="globe-prism absolute left-1/2 top-1/2 h-[150%] w-[150%] -translate-x-1/2 -translate-y-1/2 blur-[28px] md:blur-[44px]"
+        className="globe-prism absolute left-1/2 top-1/2 h-[115%] w-[115%] -translate-x-1/2 -translate-y-1/2 blur-[42px] md:blur-[64px]"
         style={{
-          backgroundImage: "conic-gradient(from 200deg at 50% 50%, rgba(0,0,0,0) 0deg, rgba(60,220,255,0.22) 45deg, rgba(90,160,255,0.38) 75deg, rgba(110,120,255,0.34) 100deg, rgba(170,110,255,0.26) 125deg, rgba(0,0,0,0) 165deg, rgba(0,0,0,0) 360deg)",
+          backgroundImage: "conic-gradient(from 200deg at 50% 50%, rgba(0,0,0,0) 0deg, rgba(60,220,255,0.035) 45deg, rgba(90,160,255,0.06) 75deg, rgba(110,120,255,0.05) 100deg, rgba(170,110,255,0.04) 125deg, rgba(0,0,0,0) 165deg, rgba(0,0,0,0) 360deg)",
         }}
       />
     </div>
