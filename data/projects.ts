@@ -40,16 +40,16 @@ const flatImages: GalleryImageRecord[] = [
 ];
 
 const gadiaImages: GalleryImageRecord[] = [
-  { src: '/projects/gadia-nivas/01.webp', alt: 'Gadia Nivas interior — view 1', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/02.webp', alt: 'Gadia Nivas interior — view 2', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/03.webp', alt: 'Gadia Nivas interior — view 3', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/04.webp', alt: 'Gadia Nivas interior — view 4', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/05.webp', alt: 'Gadia Nivas interior — view 5', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/06.webp', alt: 'Gadia Nivas interior — view 6', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/07.webp', alt: 'Gadia Nivas interior — view 7', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/08.webp', alt: 'Gadia Nivas interior — view 8', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/09.webp', alt: 'Gadia Nivas interior — view 9', width: 1800, height: 1200 },
-  { src: '/projects/gadia-nivas/10.webp', alt: 'Gadia Nivas interior — view 10', width: 1800, height: 1200 },
+  { src: '/projects/gadia-nivas/01.webp', alt: 'Gadia Nivas interior — view 1', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/02.webp', alt: 'Gadia Nivas interior — view 2', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/03.webp', alt: 'Gadia Nivas interior — view 3', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/04.webp', alt: 'Gadia Nivas interior — view 4', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/05.webp', alt: 'Gadia Nivas interior — view 5', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/06.webp', alt: 'Gadia Nivas interior — view 6', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/07.webp', alt: 'Gadia Nivas interior — view 7', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/08.webp', alt: 'Gadia Nivas interior — view 8', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/09.webp', alt: 'Gadia Nivas interior — view 9', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/10.webp', alt: 'Gadia Nivas interior — view 10', width: 1200, height: 1800 },
 ];
 
 const reviveImages: GalleryImageRecord[] = [

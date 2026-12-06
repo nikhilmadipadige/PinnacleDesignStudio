@@ -56,7 +56,14 @@ rank: number
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a,
 v))
 const EASE = [0.22, 1, 0.36, 1] as const
+/** How far the camera is zoomed in during the intro. The title is sized so
+ it still fits at this zoom. */
+const INTRO_ZOOM = 1.3
 
+/**
+ * Makes sure every image has a usable size. Missing or wrong width/height
+ * used to turn the layout into NaN (empty tiles, and an empty lightbox with a console error).
+ */
 function sanitizeImages(images: GalleryImage[]): GalleryImage[] {
 return images
 .filter((img) => !!img && typeof img.src === "string" && img.src.length > 0)
@@ -130,13 +137,16 @@ const minX = Math.min(0, vw - contentW)
 const minY = Math.min(0, vh - contentH)
 const startX = clamp(vw / 2 - centerX, minX, 0)
 const startY = clamp(vh / 2 - centerY, minY, 0)
-const titleLines = wrapTitle(title, mobile ? 11 : 60)
-const longest = Math.max(4, ...titleLines.map((line) => line.length))
-const ADVANCE = 0.84
+// The name wraps on phones, and its size is capped so the whole name fits
+// on the screen.
+const titleLines = wrapTitle(title, mobile ? 10 : 16)
+const longest = Math.max(4, ...titleLines.map((l) => l.length))
+const ADVANCE = 0.84 // average letter width plus spacing, in em
+// Kept modest on purpose: the whole name must fit on the screen even at the intro zoom.
 const titleSize = clamp(
-Math.min((canvasW / (longest * ADVANCE)) * 0.95, (vw * 0.88) / (longest * ADVANCE)),
-28,
-190,
+Math.min((canvasW / (longest * ADVANCE)) * 0.6, (vw * (mobile ? 0.8 : 0.7)) / (longest * ADVANCE * INTRO_ZOOM)),
+22,
+96,
 )
 return { tiles, padX, padY, contentW, contentH, centerX, centerY, minX,
 minY, startX, startY, titleSize, titleLines }
@@ -484,8 +494,8 @@ className="fixed inset-0 z-[60] touch-none select-none overflow-hidden overscrol
 className="absolute inset-0"
 style={{ pointerEvents: ready ? "auto" : "none", willChange:
 "transform" }}
-initial={{ scale: reduce ? 1 : 1.7 }}
-animate={{ scale: revealed ? 1 : reduce ? 1 : 1.7 }}
+initial={{ scale: reduce ? 1 : INTRO_ZOOM }}
+animate={{ scale: revealed ? 1 : reduce ? 1 : INTRO_ZOOM }}
 transition={{ duration: reduce ? 0 : 2.6, ease: EASE }}
 >
 <div
@@ -533,7 +543,7 @@ ease: EASE }}
 </div>
 {summary ? (
 <motion.p
-className="mt-6 max-w-[34ch] text-center text-sm text-neutral-400"
+className="mt-5 max-w-[28ch] px-2 text-center text-[12px] leading-relaxed text-neutral-400 md:text-[13px]"
 initial={reduce ? false : { opacity: 0 }}
 animate={{ opacity: revealed ? 0 : 1 }}
 transition={{ duration: 0.8, delay: revealed ? 0 : 1.1
@@ -728,8 +738,8 @@ className="absolute right-4 top-4 flex size-9 items-center justify-center rounde
 <X className="size-4" aria-hidden="true" />
 </button>
 <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-500">Project</p>
-<h2 className="mt-3 font-serif text-3xl leading-tight md:mt-4 md:text-4xl">{title}</h2>
-<div className="mt-6 space-y-4 text-[15px] leading-relaxed text-neutral-300">
+<h2 className="mt-3 break-words font-serif text-2xl leading-tight md:mt-4 md:text-3xl">{title}</h2>
+<div className="mt-5 space-y-3 text-sm leading-relaxed text-neutral-300 md:text-[15px]">
 {description.map((p, i) => (
 <p key={i}>{p}</p>
 ))}
@@ -808,7 +818,6 @@ const go = useCallback((dir: 1 | -1) => onIndex((index + dir + n) % n),
 [index, n, onIndex])
 useEffect(() => {
 const onKey = (e: KeyboardEvent) => {
-if (e.key === "Escape") onClose()
 if (e.key === "ArrowRight") go(1)
 if (e.key === "ArrowLeft") go(-1)
 }
