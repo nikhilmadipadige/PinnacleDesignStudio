@@ -5,6 +5,13 @@ import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ArrowUpRight } from "lucide-react"
+import { Jost } from "next/font/google"
+
+const heroFont = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  display: "swap",
+})
 
 interface HeroCorridorProps {
   /** Image paths. Portrait-friendly photos work best (cropped to 3:4). Cycled if fewer than 12. */
@@ -116,12 +123,6 @@ const css = `
   align-items: center;
   max-width: 100%;
   margin: 0;
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(2.65rem, 8.4vw, 7.5rem);
-  font-weight: 400;
-  letter-spacing: 0.075em;
-  line-height: 0.98;
-  text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 2px 36px rgba(0, 0, 0, 0.6);
 }
@@ -358,7 +359,7 @@ export function HeroCorridor({
 
       <div className="pinnacle-content">
         {eyebrow ? <p className="pinnacle-eyebrow">{eyebrow}</p> : null}
-        <h1 className="pinnacle-headline" aria-label={brand}>
+        <h1 className={`${heroFont.className} pinnacle-headline uppercase font-light tracking-[0.12em] leading-[1.04] text-[clamp(1.9rem,7vw,5.25rem)]`} aria-label={brand}>
           {brand.split(/\s+/).map((word, index) => (
             <span className="pinnacle-word" key={`${word}-${index}`}>{word}</span>
           ))}

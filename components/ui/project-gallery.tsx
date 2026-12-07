@@ -25,6 +25,9 @@ alt: string
 */
 width: number
 height: number
+/** A small version (about 800px) used by the gallery tiles. The lightbox
+uses `src`. */
+thumb?: string
 }
 export interface GalleryProject {
 slug: string
@@ -583,7 +586,7 @@ animate={revealed ? { opacity: 1, y: 0, scale: 1 } : {
 opacity: 0, y: 48, scale: 1.05 }}
 transition={{
 duration: reduce ? 0 : 1.2,
-delay: revealed && !reduce ? 0.2 + t.rank * 0.07 : 0,
+delay: revealed && !reduce ? 0.2 + Math.min(t.rank, 12) * 0.07 : 0,
 ease: EASE,
 }}
 onClick={(e) => openLightbox(t.index, e.currentTarget)}
@@ -595,7 +598,7 @@ Image unavailable
 </span>
 ) : (
 <Image
-src={img.src}
+src={img.thumb ?? img.src}
 alt=""
 fill
 sizes="(max-width: 767px) 62vw, 26vw"
@@ -824,8 +827,20 @@ if (e.key === "ArrowLeft") go(-1)
 window.addEventListener("keydown", onKey)
 return () => window.removeEventListener("keydown", onKey)
 }, [go])
-const img = images[index]
-const mobile = vp.w < 768
+    // Load the neighbouring pictures in the background so that next/previous
+    // feels instant.
+    useEffect(() => {
+      for (const step of [1, -1]) {
+        const neighbour = images[(index + step + n) % n]
+        if (neighbour) {
+          const preload = new window.Image()
+          preload.src = neighbour.src
+        }
+      }
+    }, [index, n, images])
+
+    const img = images[index]
+    const mobile = vp.w < 768
 const maxW = vp.w - (mobile ? 24 : 160)
 const maxH = vp.h - (mobile ? 170 : 150)
 const scale = Math.min(maxW / img.width, maxH / img.height)

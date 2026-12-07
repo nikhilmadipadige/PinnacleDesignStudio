@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: 'Contact Pinnacle Design Studio for architecture, interiors, and landscape design commissions.',
 };
 
+const phoneNumber = '+91 98665 59836';
+
 export default function ContactPage() {
   return <main className="relative min-h-screen overflow-hidden pb-32 pt-36 md:pt-48">
     <PortalFieldCollection className="top-0 h-[760px]" />
@@ -23,9 +25,9 @@ export default function ContactPage() {
             <span className="meta block mb-3">Email</span>
             <span className="flex items-center justify-between gap-4 text-xl text-white transition-colors group-hover:text-white/65 md:text-3xl">info@pinnacledesignstudio.in <ArrowUpRight size={20} /></span>
           </a>
-          <a className="group block border-b border-white/20 pb-6" href="tel:+919505450230">
+          <a className="group block border-b border-white/20 pb-6" href={`tel:${phoneNumber.replaceAll(' ', '')}`}>
             <span className="meta block mb-3">Phone</span>
-            <span className="flex items-center justify-between gap-4 text-xl text-white transition-colors group-hover:text-white/65 md:text-3xl">+91 95054 50230 <ArrowUpRight size={20} /></span>
+            <span className="flex items-center justify-between gap-4 text-xl text-white transition-colors group-hover:text-white/65 md:text-3xl">{phoneNumber} <ArrowUpRight size={20} /></span>
           </a>
         </div>
         <p className="mt-10 max-w-sm text-sm leading-relaxed text-white/45">Hyderabad, Telangana - India</p>

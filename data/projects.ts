@@ -37,6 +37,11 @@ const flatImages: GalleryImageRecord[] = [
   { src: '/projects/flat-301/08.webp', alt: 'FLAT 301 interior — view 8', width: 1800, height: 1013 },
   { src: '/projects/flat-301/09.webp', alt: 'FLAT 301 interior — view 9', width: 1800, height: 1013 },
   { src: '/projects/flat-301/10.webp', alt: 'FLAT 301 interior — view 10', width: 1800, height: 1013 },
+  { src: '/projects/flat-301/11.webp', thumb: '/projects/flat-301/11-sm.webp', width: 2000, height: 1125, alt: 'L-shaped kitchen with gas cooktop, sink, and rows of cabinets' } as GalleryImageRecord,
+  { src: '/projects/flat-301/12.webp', thumb: '/projects/flat-301/12-sm.webp', width: 2000, height: 1125, alt: 'Wood dining table and open living room with sofa and television' } as GalleryImageRecord,
+  { src: '/projects/flat-301/13.webp', thumb: '/projects/flat-301/13-sm.webp', width: 2000, height: 1125, alt: 'Bedroom with patterned bed, built-in wardrobes, and wall-mounted desk' } as GalleryImageRecord,
+  { src: '/projects/flat-301/14.webp', thumb: '/projects/flat-301/14-sm.webp', width: 2000, height: 1125, alt: 'Cream sofas beside curtained window, floor lamp, and wooden door' } as GalleryImageRecord,
+  { src: '/projects/flat-301/15.webp', thumb: '/projects/flat-301/15-sm.webp', width: 2000, height: 1125, alt: 'Cream sofas and round glass table beneath framed wall art' } as GalleryImageRecord,
 ];
 
 const gadiaImages: GalleryImageRecord[] = [
@@ -50,6 +55,12 @@ const gadiaImages: GalleryImageRecord[] = [
   { src: '/projects/gadia-nivas/08.webp', alt: 'Gadia Nivas interior — view 8', width: 1200, height: 1800 },
   { src: '/projects/gadia-nivas/09.webp', alt: 'Gadia Nivas interior — view 9', width: 1200, height: 1800 },
   { src: '/projects/gadia-nivas/10.webp', alt: 'Gadia Nivas interior — view 10', width: 1200, height: 1800 },
+  { src: '/projects/gadia-nivas/11.webp', thumb: '/projects/gadia-nivas/11-sm.webp', width: 1335, height: 2000, alt: 'Corner sofa beneath Buddha portrait, with a glass coffee table.' } as GalleryImageRecord,
+  { src: '/projects/gadia-nivas/12.webp', thumb: '/projects/gadia-nivas/12-sm.webp', width: 1333, height: 2000, alt: 'Suspended wooden bench beside a brick wall, with sofa and table.' } as GalleryImageRecord,
+  { src: '/projects/gadia-nivas/13.webp', thumb: '/projects/gadia-nivas/13-sm.webp', width: 2000, height: 1333, alt: 'Wall-mounted television and console beside display shelves and patterned floor tiles.' } as GalleryImageRecord,
+  { src: '/projects/gadia-nivas/14.webp', thumb: '/projects/gadia-nivas/14-sm.webp', width: 2000, height: 1333, alt: 'Sectional sofa before curtained windows, with a suspended wooden bench.' } as GalleryImageRecord,
+  { src: '/projects/gadia-nivas/15.webp', thumb: '/projects/gadia-nivas/15-sm.webp', width: 1333, height: 2000, alt: 'Desk and chair beneath a wall-mounted television, beside a bed and door.' } as GalleryImageRecord,
+  { src: '/projects/gadia-nivas/16.webp', thumb: '/projects/gadia-nivas/16-sm.webp', width: 2000, height: 1333, alt: 'Close-up of two brass handles between textured panels and dark wood.' } as GalleryImageRecord,
 ];
 
 const reviveImages: GalleryImageRecord[] = [
@@ -63,6 +74,12 @@ const reviveImages: GalleryImageRecord[] = [
   { src: '/projects/revive-25/08.webp', alt: 'Revive-25 interior — view 8', width: 1800, height: 1013 },
   { src: '/projects/revive-25/09.webp', alt: 'Revive-25 interior — view 9', width: 1800, height: 1013 },
   { src: '/projects/revive-25/10.webp', alt: 'Revive-25 interior — view 10', width: 1800, height: 1013 },
+  { src: '/projects/revive-25/11.webp', thumb: '/projects/revive-25/11-sm.webp', width: 2000, height: 1125, alt: 'Blue tufted sofa and cream armchair beside a round coffee table' } as GalleryImageRecord,
+  { src: '/projects/revive-25/12.webp', thumb: '/projects/revive-25/12-sm.webp', width: 2000, height: 1125, alt: 'Dining table and blue bar stools beside a curtained window' } as GalleryImageRecord,
+  { src: '/projects/revive-25/13.webp', thumb: '/projects/revive-25/13-sm.webp', width: 2000, height: 1125, alt: 'Dining table facing cream kitchen cabinets and a dark refrigerator' } as GalleryImageRecord,
+  { src: '/projects/revive-25/14.webp', thumb: '/projects/revive-25/14-sm.webp', width: 2000, height: 1125, alt: 'Kitchen island with sink, pendant lights, and cream cabinets' } as GalleryImageRecord,
+  { src: '/projects/revive-25/15.webp', thumb: '/projects/revive-25/15-sm.webp', width: 2000, height: 1125, alt: 'Bed with tufted headboard beside a white chest and wardrobe' } as GalleryImageRecord,
+  { src: '/projects/revive-25/16.webp', thumb: '/projects/revive-25/16-sm.webp', width: 2000, height: 1125, alt: 'Living room with television wall, display cabinets, and sofa' } as GalleryImageRecord,
 ];
 
 const umaImages: GalleryImageRecord[] = [
@@ -77,6 +94,15 @@ const umaImages: GalleryImageRecord[] = [
   { src: '/projects/mr-uma/09.webp', alt: 'Mr. Uma interior — view 9', width: 1800, height: 1350 },
   { src: '/projects/mr-uma/10.webp', alt: 'Mr. Uma interior — view 10', width: 1800, height: 1350 },
   { src: '/projects/mr-uma/11.webp', alt: 'Mr. Uma interior — view 11', width: 1800, height: 1350 },
+  { src: '/projects/mr-uma/12.webp', thumb: '/projects/mr-uma/12-sm.webp', width: 2000, height: 1500, alt: 'Brown kitchen cabinets, silver refrigerator, and colorful patterned floor tiles' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/13.webp', thumb: '/projects/mr-uma/13-sm.webp', width: 2000, height: 1500, alt: 'L-shaped brown kitchen with white counters and a dining table' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/14.webp', thumb: '/projects/mr-uma/14-sm.webp', width: 2000, height: 1500, alt: 'Light sofas and wooden coffee table beside a brick wall planter' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/15.webp', thumb: '/projects/mr-uma/15-sm.webp', width: 2000, height: 1500, alt: 'Cream sofa in front of leafy plants and a red brick wall' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/16.webp', thumb: '/projects/mr-uma/16-sm.webp', width: 2000, height: 1500, alt: 'Living room with sofas, hanging woven panels, and a wall-mounted television' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/17.webp', thumb: '/projects/mr-uma/17-sm.webp', width: 2000, height: 1500, alt: 'Bed with floral throw, sheer curtains, and elephant-patterned wardrobe panels' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/18.webp', thumb: '/projects/mr-uma/18-sm.webp', width: 1500, height: 2000, alt: 'Bed with blue runner, beige throw, and tall curtained window' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/19.webp', thumb: '/projects/mr-uma/19-sm.webp', width: 2000, height: 1125, alt: 'Brown L-shaped kitchen with peninsula counter and patterned floor tiles' } as GalleryImageRecord,
+  { src: '/projects/mr-uma/20.webp', thumb: '/projects/mr-uma/20-sm.webp', width: 1125, height: 2000, alt: 'Wood dining table with chairs, fruit bowl, and woven pendant screens' } as GalleryImageRecord,
 ];
 
 const pottelImages: GalleryImageRecord[] = [
@@ -90,6 +116,13 @@ const pottelImages: GalleryImageRecord[] = [
   { src: '/projects/mr-pottel-great-meat-mate/08.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 8', width: 1800, height: 1013 },
   { src: '/projects/mr-pottel-great-meat-mate/09.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 9', width: 1800, height: 1013 },
   { src: '/projects/mr-pottel-great-meat-mate/10.webp', alt: 'Mr. Pottel — Great Meat Mate interior — view 10', width: 1800, height: 1013 },
+  { src: '/projects/mr-pottel-great-meat-mate/11.webp', thumb: '/projects/mr-pottel-great-meat-mate/11-sm.webp', width: 2000, height: 1125, alt: 'Dining room with white tables, gray chairs, plants, and pendant lights' } as GalleryImageRecord,
+  { src: '/projects/mr-pottel-great-meat-mate/12.webp', thumb: '/projects/mr-pottel-great-meat-mate/12-sm.webp', width: 2000, height: 1125, alt: 'Restaurant seating with red wall panels, round decorations, and plants' } as GalleryImageRecord,
+  { src: '/projects/mr-pottel-great-meat-mate/13.webp', thumb: '/projects/mr-pottel-great-meat-mate/13-sm.webp', width: 2000, height: 1125, alt: 'White dining tables beside red booths and an arched red door' } as GalleryImageRecord,
+  { src: '/projects/mr-pottel-great-meat-mate/14.webp', thumb: '/projects/mr-pottel-great-meat-mate/14-sm.webp', width: 2000, height: 1125, alt: 'Long red booth seating, white tables, plants, and a red-trimmed arch' } as GalleryImageRecord,
+  { src: '/projects/mr-pottel-great-meat-mate/15.webp', thumb: '/projects/mr-pottel-great-meat-mate/15-sm.webp', width: 2000, height: 1125, alt: 'Mr Pottel Great Meat Mate logo sign framed by leafy plants' } as GalleryImageRecord,
+  { src: '/projects/mr-pottel-great-meat-mate/16.webp', thumb: '/projects/mr-pottel-great-meat-mate/16-sm.webp', width: 2000, height: 1125, alt: 'Mr Pottel restaurant exterior with canopy, signage, and open forecourt' } as GalleryImageRecord,
+  { src: '/projects/mr-pottel-great-meat-mate/17.webp', thumb: '/projects/mr-pottel-great-meat-mate/17-sm.webp', width: 2000, height: 1125, alt: 'Close-up of Mr Pottel Great Meat Mate lettering on the facade' } as GalleryImageRecord,
 ];
 
 function record(args: Omit<Project, 'excerpt' | 'story' | 'image' | 'gallery'> & { cover: string; excerpt: string; story: string }): Project {
