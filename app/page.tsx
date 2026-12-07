@@ -29,6 +29,26 @@ export default function Home() {
       ]}
     />
     <FoundersSection id="founders" founders={founders} headingClassName="font-serif" />
-    <footer className="border-t border-white/15 py-10"><div className="container flex flex-col justify-between gap-8 text-[10px] uppercase tracking-[.15em] text-white/45 md:flex-row md:items-end"><div className="flex items-end gap-4"><img src="/brand/pinnacle-mark.png" alt="" className="h-10 w-10 object-contain opacity-90" /><div><div className="text-white/80">Pinnacle Design Studio</div><div className="mt-2 max-w-xs text-[9px] leading-relaxed tracking-[.18em] text-white/45">Scaling Architectural Peaks with Precision.</div><div className="mt-3">© 2025 Pinnacle Design Studio</div></div></div><span>Hyderabad, Telangana - India</span><Link href="/contact" className="text-white">Start a conversation ↗</Link><a href="https://www.instagram.com/pinnacledesignstudio_" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on Instagram" className="text-white">Instagram ↗</a><a href="https://www.youtube.com/@pinnacle_studio" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on YouTube" className="text-white">YouTube ↗</a></div></footer>
+    <footer className="border-t border-white/15 py-7 md:py-8">
+      <div className="container">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+          <h2 className="display text-3xl leading-none md:text-5xl">Have a project in mind?</h2>
+          <Link href="/contact" className="inline-flex items-center gap-2 border-b border-white/30 pb-1 text-[10px] uppercase tracking-[.15em] text-white/75 transition-colors hover:text-white">Start a conversation <ArrowUpRight size={13} /></Link>
+          <div className="flex items-center gap-2.5">
+            <a href="https://www.instagram.com/pinnacledesignstudio_" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on Instagram" className="inline-flex min-h-9 items-center border border-white/20 px-3 text-[9px] uppercase tracking-[.12em] text-white/65 transition-colors hover:border-white/45 hover:text-white">Instagram ↗</a>
+            <a href="https://www.youtube.com/@pinnacle_studio" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on YouTube" className="inline-flex min-h-9 items-center border border-white/20 px-3 text-[9px] uppercase tracking-[.12em] text-white/65 transition-colors hover:border-white/45 hover:text-white">YouTube ↗</a>
+          </div>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-[9px] tracking-[.08em] text-white/45">
+          <span>© 2026 Pinnacle Design Studio</span>
+          <a href="#site-top" className="transition-colors hover:text-white focus-visible:text-white">Back to top ↑</a>
+        </div>
+        <div className="mt-5 overflow-hidden" aria-hidden="true">
+          <p className="display text-[clamp(3.45rem,11.7vw,10rem)] leading-[.78] tracking-[-.055em] text-[#292927]">
+            <span className="block sm:inline">Pinnacle</span><span className="block sm:ml-[.2em] sm:inline">Design Studio</span>
+          </p>
+        </div>
+      </div>
+    </footer>
   </main></LoadingGate>;
 }
