@@ -32,14 +32,19 @@ export function LoadingGate({ children }: { children: React.ReactNode }) {
     <>
       {!ready && (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-[#0a0a0a]">
-          <Image
-            src="/brand/pinnacle-mark.png"
-            alt="Pinnacle Design Studio"
-            width={72}
-            height={72}
-            className="h-16 w-16 object-contain"
-            priority
-          />
+          <div className="w-[min(280px,70vw)]">
+            <Image
+              src="/brand/pinnacle-mark.png"
+              alt="Pinnacle Design Studio"
+              width={72}
+              height={72}
+              className="mx-auto mb-5 h-16 w-16 object-contain"
+              priority
+            />
+            <div className="h-px overflow-hidden bg-white/15">
+              <div className="h-full w-full origin-left animate-[load_1.8s_ease-in-out_forwards] bg-white" />
+            </div>
+          </div>
         </div>
       )}
       <div className={ready ? 'opacity-100 transition-opacity duration-700' : 'opacity-0'}>
