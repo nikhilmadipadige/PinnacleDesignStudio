@@ -1481,7 +1481,7 @@ const InfiniteMenu: FC<InfiniteMenuProps> = ({ items = [], autoRotateMs = 0 }) =
      const canvasRef = useRef<HTMLCanvasElement | null>(
          null
      ) as MutableRefObject<HTMLCanvasElement | null>;
-     const [activeItem, setActiveItem] = useState<MenuItem | null>(items[0] ?? null);
+     const [activeItem, setActiveItem] = useState<MenuItem | null>(null);
      const [isMoving, setIsMoving] = useState<boolean>(false);
 
 

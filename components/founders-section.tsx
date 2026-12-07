@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { cn } from "@/lib/utils"
+import { useEffect, useMemo, useState } from "react"
 
 // The globe is WebGL, so it is only loaded in the browser.
 const InfiniteMenu = dynamic(() => import("@/components/ui/infinite-menu"), {
@@ -68,12 +69,51 @@ export function FoundersSection({
   autoRotateMs = 3000,
   className,
 }: FoundersSectionProps) {
-  const items = founders.map((f) => ({
-    image: f.image,
-    link: `#${f.slug}`,
-    title: f.name,
-    description: f.role,
-  }))
+  const items = useMemo(
+    () =>
+      founders.map((f) => ({
+        image: f.image,
+        link: `#${f.slug}`,
+        title: f.name,
+        description: f.role,
+      })),
+    [founders],
+  )
+  const [menuItems, setMenuItems] = useState<typeof items | null>(null)
+
+  useEffect(() => {
+    if (!items.length) {
+      setMenuItems([])
+      return
+    }
+
+    // The globe settles on slot 3 at startup; put a different founder there on each refresh.
+    const initialSlot = Math.min(3, items.length - 1)
+    const storageKey = "pinnacle-founders-last-initial"
+    let previousLink: string | null = null
+
+    try {
+      previousLink = window.sessionStorage.getItem(storageKey)
+    } catch {
+      // Storage may be disabled; the initial founder is still randomized for this load.
+    }
+
+    const excludedLink = previousLink ?? items[initialSlot]?.link
+    const candidates = items.filter((item) => item.link !== excludedLink)
+    const pool = candidates.length ? candidates : items
+    const selected = pool[Math.floor(Math.random() * pool.length)]
+    const selectedIndex = items.findIndex((item) => item.link === selected.link)
+    const offset = (selectedIndex - initialSlot + items.length) % items.length
+    const randomizedItems = items.map((_, index) => items[(index + offset) % items.length])
+
+    try {
+      window.sessionStorage.setItem(storageKey, selected.link)
+    } catch {
+      // Keep the globe usable if browser storage is unavailable.
+    }
+
+    setMenuItems(randomizedItems)
+  }, [items])
 
   return (
     <section
@@ -96,7 +136,11 @@ export function FoundersSection({
 
       {/* Sized for the best result: a little taller than wide on phones (room for the caption), a wide stage on desktop */}
       <div className="relative isolate mx-auto mt-10 h-[min(108vw,560px)] w-full max-w-[1200px] overflow-hidden rounded-2xl border border-white/10 bg-black md:mt-14 md:h-[clamp(480px,70svh,700px)]">
-        <InfiniteMenu items={items} autoRotateMs={autoRotateMs} />
+        {menuItems ? (
+          <InfiniteMenu items={menuItems} autoRotateMs={autoRotateMs} />
+        ) : (
+          <div className="h-full w-full bg-black" />
+        )}
         <GlobeGlow />
         {/*
           Phones only: the globe takes every touch (touch-action none) so a drag always turns it.
