@@ -3,12 +3,12 @@ import ProjectsClient from './projects-client';
 import { siteUrlFor } from '@/lib/site-url';
 
 export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'Selected architecture, interiors, hospitality, and commercial work by Pinnacle Design Studio.',
+  title: { absolute: 'Projects | Pinnacle Design Studio, Hyderabad' },
+  description: 'Explore residential interiors and hospitality projects by Pinnacle Design Studio in Hyderabad, India, shaped by place and daily use.',
   alternates: { canonical: siteUrlFor('/projects') },
   openGraph: {
-    title: 'Projects',
-    description: 'Selected architecture, interiors, hospitality, and commercial work by Pinnacle Design Studio.',
+    title: 'Projects | Pinnacle Design Studio, Hyderabad',
+    description: 'Explore residential interiors and hospitality projects by Pinnacle Design Studio in Hyderabad, India, shaped by place and daily use.',
     type: 'website',
     url: siteUrlFor('/projects'),
   },

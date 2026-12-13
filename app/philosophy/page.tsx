@@ -3,12 +3,12 @@ import { ArrowDownRight } from 'lucide-react';
 import { siteUrlFor } from '@/lib/site-url';
 
 export const metadata: Metadata = {
-  title: 'Studio philosophy',
-  description: 'The principles behind Pinnacle Design Studio.',
+  title: { absolute: 'Studio Philosophy | Pinnacle Design Studio' },
+  description: 'Pinnacle Design Studio in Hyderabad, India begins with place, then shapes proportion, material, light, and everyday life.',
   alternates: { canonical: siteUrlFor('/philosophy') },
   openGraph: {
-    title: 'Studio philosophy',
-    description: 'The principles behind Pinnacle Design Studio.',
+    title: 'Studio Philosophy | Pinnacle Design Studio',
+    description: 'Pinnacle Design Studio in Hyderabad, India begins with place, then shapes proportion, material, light, and everyday life.',
     type: 'website',
     url: siteUrlFor('/philosophy'),
   },

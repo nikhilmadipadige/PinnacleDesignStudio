@@ -13,17 +13,40 @@ import { LoadingGate } from '@/components/loading-gate';
 const fanProjects = selectedWorkProjects;
 
 export const metadata: Metadata = {
+  title: { absolute: 'Pinnacle Design Studio | Hyderabad' },
+  description: 'Scaling architectural peaks with precision. Pinnacle Design Studio is an architecture and interior design studio in Hyderabad.',
   alternates: { canonical: siteUrlFor('/') },
   openGraph: {
-    title: 'Pinnacle Design Studio',
-    description: 'Architecture, interiors, and the spaces between.',
+    title: 'Pinnacle Design Studio | Hyderabad',
+    description: 'Scaling architectural peaks with precision. Pinnacle Design Studio is an architecture and interior design studio in Hyderabad.',
     type: 'website',
     url: siteUrlFor('/'),
   },
+  twitter: {
+    card: 'summary',
+    title: 'Pinnacle Design Studio | Hyderabad',
+    description: 'Scaling architectural peaks with precision. Pinnacle Design Studio is an architecture and interior design studio in Hyderabad.',
+  },
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Pinnacle Design Studio',
+  slogan: 'Scaling architectural peaks with precision.',
+  url: siteUrlFor('/'),
+  logo: siteUrlFor('/brand/pinnacle-mark.png'),
+  email: 'info@pinnacledesignstudio.in',
+  telephone: '+91 98665 59836',
+  sameAs: [
+    'https://www.instagram.com/pinnacledesignstudio_',
+    'https://www.youtube.com/@pinnacle_studio',
+  ],
 };
 
 export default function Home() {
   return <LoadingGate><main>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c') }} />
     <HeroCorridor brand="Pinnacle Design Studio" strapline="Scaling architectural peaks with precision." cta={{ text: "View selected work", href: "/projects" }} />
     <section className="container border-t border-white/15 py-24 md:py-36"><div className="mb-12 flex items-end justify-between"><div><div className="eyebrow mb-4">Selected work</div><h2 className="display text-5xl md:text-7xl">A considered record<br />of spaces made.</h2></div><Link className="meta hidden items-center gap-2 md:flex" href="/projects">View all projects <ArrowUpRight size={14} /></Link></div><SelectedWorkFan projects={fanProjects} /><Link className="mt-10 flex items-center gap-2 border-b border-white/25 pb-3 text-[11px] uppercase tracking-[.16em] md:hidden" href="/projects">View all projects <ArrowUpRight size={14} /></Link></section>
     <PhilosophySection
@@ -47,8 +70,8 @@ export default function Home() {
           <h2 className="display text-3xl leading-none md:text-5xl">Have a project in mind?</h2>
           <Link href="/contact" className="inline-flex items-center gap-2 border-b border-white/30 pb-1 text-[10px] uppercase tracking-[.15em] text-white/75 transition-colors hover:text-white">Start a conversation <ArrowUpRight size={13} /></Link>
           <div className="flex items-center gap-2.5">
-            <a href="https://www.instagram.com/pinnacledesignstudio_" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on Instagram" className="inline-flex min-h-9 items-center border border-white/20 px-3 text-[9px] uppercase tracking-[.12em] text-white/65 transition-colors hover:border-white/45 hover:text-white">Instagram ↗</a>
-            <a href="https://www.youtube.com/@pinnacle_studio" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on YouTube" className="inline-flex min-h-9 items-center border border-white/20 px-3 text-[9px] uppercase tracking-[.12em] text-white/65 transition-colors hover:border-white/45 hover:text-white">YouTube ↗</a>
+            <a href="https://www.instagram.com/pinnacledesignstudio_" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center border border-white/20 px-3 text-[9px] uppercase tracking-[.12em] text-white/65 transition-colors hover:border-white/45 hover:text-white">Instagram ↗</a>
+            <a href="https://www.youtube.com/@pinnacle_studio" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center border border-white/20 px-3 text-[9px] uppercase tracking-[.12em] text-white/65 transition-colors hover:border-white/45 hover:text-white">YouTube ↗</a>
           </div>
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-[9px] tracking-[.08em] text-white/45">

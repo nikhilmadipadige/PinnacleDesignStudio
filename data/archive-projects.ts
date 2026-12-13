@@ -20,7 +20,7 @@ export const archiveProjects: ArchiveProject[] = [
     category: 'Residential',
     meta: 'Residential · Interiors',
     image: '/projects-covers/flat-301.webp',
-    alt: 'FLAT 301 interior',
+    alt: 'Living and dining room with a wood table, sofa, and curtained windows',
   },
   {
     slug: 'gadia-nivas',
@@ -29,7 +29,7 @@ export const archiveProjects: ArchiveProject[] = [
     category: 'Residential',
     meta: 'Residential · Interiors',
     image: '/projects-covers/gadia-nivas.webp',
-    alt: 'Gadia Nivas interior',
+    alt: 'Living room with a sectional sofa, low table, and framed wall art',
   },
   {
     slug: 'revive-25',
@@ -38,7 +38,7 @@ export const archiveProjects: ArchiveProject[] = [
     category: 'Residential',
     meta: 'Residential · Interiors',
     image: '/projects-covers/revive-25.webp',
-    alt: 'Revive-25 interior',
+    alt: 'Dining area beside a staircase and glass door',
   },
   {
     slug: 'mr-uma',
@@ -47,7 +47,7 @@ export const archiveProjects: ArchiveProject[] = [
     category: 'Residential',
     meta: 'Residential · Interiors',
     image: '/projects-covers/mr-uma.webp',
-    alt: 'Mr. Uma interior',
+    alt: 'Kitchen with dark cabinets, island, and stainless-steel appliances',
   },
   {
     slug: 'mr-pottel-great-meat-mate',
@@ -56,7 +56,7 @@ export const archiveProjects: ArchiveProject[] = [
     category: 'Hospitality',
     meta: 'Hospitality · Interiors',
     image: '/projects-covers/mr-pottel-great-meat-mate.webp',
-    alt: 'Mr. Pottel – Great Meat Mate interior',
+    alt: 'Restaurant dining room with red banquettes and white tables',
   },
 ];
 

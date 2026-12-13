@@ -4,12 +4,12 @@ import PortalFieldCollection from '@/components/ui/portal-field';
 import { siteUrlFor } from '@/lib/site-url';
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Contact Pinnacle Design Studio for architecture, interiors, and landscape design commissions.',
+  title: { absolute: 'Contact | Pinnacle Design Studio, Hyderabad' },
+  description: 'Get in touch with Pinnacle Design Studio in Hyderabad, India about architecture, interior design, collaborations, or a new commission.',
   alternates: { canonical: siteUrlFor('/contact') },
   openGraph: {
-    title: 'Contact',
-    description: 'Contact Pinnacle Design Studio for architecture, interiors, and landscape design commissions.',
+    title: 'Contact | Pinnacle Design Studio, Hyderabad',
+    description: 'Get in touch with Pinnacle Design Studio in Hyderabad, India about architecture, interior design, collaborations, or a new commission.',
     type: 'website',
     url: siteUrlFor('/contact'),
   },
@@ -40,8 +40,8 @@ export default function ContactPage() {
         </div>
         <p className="mt-10 max-w-sm text-sm leading-relaxed text-white/45">Hyderabad, Telangana - India</p>
         <div className="mt-8 flex flex-wrap gap-7">
-          <a href="https://www.instagram.com/pinnacledesignstudio_" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on Instagram" className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">Instagram <ArrowUpRight size={14} /></a>
-          <a href="https://www.youtube.com/@pinnacle_studio" target="_blank" rel="noopener noreferrer" aria-label="Pinnacle Design Studio on YouTube" className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">YouTube <ArrowUpRight size={14} /></a>
+          <a href="https://www.instagram.com/pinnacledesignstudio_" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">Instagram <ArrowUpRight size={14} /></a>
+          <a href="https://www.youtube.com/@pinnacle_studio" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">YouTube <ArrowUpRight size={14} /></a>
         </div>
       </div>
     </section>

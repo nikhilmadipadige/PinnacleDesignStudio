@@ -2,10 +2,19 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { siteUrlFor } from '@/lib/site-url';
 
 export const metadata: Metadata = {
-  title: 'Page not found',
+  title: { absolute: '404 | Pinnacle Design Studio' },
+  description: 'The requested page is unavailable. Return to Pinnacle Design Studio in Hyderabad, India to explore architecture and interior projects.',
   robots: { index: false, follow: false },
+  alternates: { canonical: siteUrlFor('/404') },
+  openGraph: {
+    title: '404 | Pinnacle Design Studio',
+    description: 'The requested page is unavailable. Return to Pinnacle Design Studio in Hyderabad, India to explore architecture and interior projects.',
+    type: 'website',
+    url: siteUrlFor('/404'),
+  },
 };
 
 const css = `

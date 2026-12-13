@@ -480,13 +480,14 @@ return (
 ))}
 <dl>
 {meta.map((m) => (
-<div key={m.label}>
-<dt>{m.label}</dt>
-<dd>{m.value}</dd>
-</div>
-))}
-</dl>
-</div>
+	<div key={m.label}>
+	<dt>{m.label}</dt>
+	<dd>{m.value}</dd>
+	</div>
+	))}
+	</dl>
+	{next ? <p>Next project <Link href={`/projects/${next.slug}`}>{next.title}</Link></p> : null}
+	</div>
 <div
 ref={rootRef}
 data-lenis-prevent
@@ -578,7 +579,7 @@ willChange: "transform",
 <motion.button
 type="button"
 data-tile
-aria-label={`View image ${t.index + 1} of ${images.length}: ${img.alt}`}
+	aria-label={img.alt}
 className="group relative block h-full w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/70"
 initial={reduce ? false : { opacity: 0, y: 48, scale:
 1.05 }}
@@ -599,7 +600,7 @@ Image unavailable
 ) : (
 <Image
 src={img.thumb ?? img.src}
-alt=""
+	alt={img.alt}
 fill
 sizes="(max-width: 767px) 62vw, 26vw"
 priority={t.rank < 6}
@@ -724,7 +725,7 @@ const buttonClass =
 "inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#2a2a2a] px-4 py-2 text-sm text-neutral-100 transition-colors hover:bg-[#3a3a3a] focus-visible:ring-2 focus-visible:ring-white/70"
 return (
 <motion.aside
-aria-label={`About ${title}`}
+	aria-labelledby="project-info-title"
 data-lenis-prevent
 className="fixed inset-x-0 bottom-0 z-[65] max-h-[72svh] overflow-y-auto rounded-t-2xl border border-white/10 bg-[#0a0a0a]/95 p-6 text-white backdrop-blur-md md:inset-y-0 md:left-0 md:right-auto md:max-h-none md:w-[420px] md:rounded-none md:border-y-0 md:border-l-0 md:p-10"
 initial={{ opacity: 0, y: 24 }}
@@ -741,7 +742,7 @@ className="absolute right-4 top-4 flex size-9 items-center justify-center rounde
 <X className="size-4" aria-hidden="true" />
 </button>
 <p className="text-[11px] uppercase tracking-[0.22em] text-neutral-500">Project</p>
-<h2 className="mt-3 break-words font-serif text-2xl leading-tight md:mt-4 md:text-3xl">{title}</h2>
+	<h2 id="project-info-title" className="mt-3 break-words font-serif text-2xl leading-tight md:mt-4 md:text-3xl">{title}</h2>
 <div className="mt-5 space-y-3 text-sm leading-relaxed text-neutral-300 md:text-[15px]">
 {description.map((p, i) => (
 <p key={i}>{p}</p>

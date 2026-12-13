@@ -17,7 +17,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     title: 'FLAT 301',
     meta: 'Residential · Interiors',
     image: '/projects-covers/flat-301.webp',
-    alt: 'FLAT 301 interior',
+    alt: 'Living and dining room with a wood table, sofa, and curtained windows',
     href: '/projects/flat-301',
   },
   {
@@ -25,7 +25,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     title: 'Gadia Nivas',
     meta: 'Residential · Interiors',
     image: '/projects-covers/gadia-nivas.webp',
-    alt: 'Gadia Nivas interior',
+    alt: 'Living room with a sectional sofa, low table, and framed wall art',
     href: '/projects/gadia-nivas',
   },
   {
@@ -33,7 +33,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     title: 'Revive-25',
     meta: 'Residential · Interiors',
     image: '/projects-covers/revive-25.webp',
-    alt: 'Revive-25 interior',
+    alt: 'Dining area beside a staircase and glass door',
     href: '/projects/revive-25',
   },
   {
@@ -41,7 +41,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     title: 'Mr. Uma',
     meta: 'Residential · Interiors',
     image: '/projects-covers/mr-uma.webp',
-    alt: 'Mr. Uma interior',
+    alt: 'Kitchen with dark cabinets, island, and stainless-steel appliances',
     href: '/projects/mr-uma',
   },
   {
@@ -49,7 +49,7 @@ export const selectedWorkProjects: SelectedWorkProject[] = [
     title: 'Mr. Pottel – Great Meat Mate',
     meta: 'Hospitality · Interiors',
     image: '/projects-covers/mr-pottel-great-meat-mate.webp',
-    alt: 'Mr. Pottel – Great Meat Mate interior',
+    alt: 'Restaurant dining room with red banquettes and white tables',
     href: '/projects/mr-pottel-great-meat-mate',
   },
 ];

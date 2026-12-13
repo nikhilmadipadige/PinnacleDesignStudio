@@ -26,7 +26,7 @@ export function ArchiveProjectCard({ project, list = false }: { project: Archive
       <div className={list ? 'contents' : 'mt-4 flex min-w-0 items-start justify-between gap-4'}>
         {list && <span className="meta">{project.index}</span>}
         <div className={list ? 'min-w-0' : 'min-w-0 flex-1'}>
-          <h3 className="display break-words text-[clamp(1.9rem,8vw,3rem)] leading-[.92] tracking-[-.025em] transition-transform duration-500 group-hover:translate-x-1 md:text-4xl">{project.title}</h3>
+          <h2 className="display break-words text-[clamp(1.9rem,8vw,3rem)] leading-[.92] tracking-[-.025em] transition-transform duration-500 group-hover:translate-x-1 md:text-4xl">{project.title}</h2>
           <p className="mt-2 text-sm text-white/45">{project.meta}</p>
         </div>
         <div className="hidden text-right md:block">

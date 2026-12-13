@@ -8,13 +8,13 @@ import { SITE_URL, siteUrlFor } from '@/lib/site-url';
 const display = Instrument_Serif({ subsets: ['latin'], variable: '--font-display', weight: '400' });
 const sans = Inter_Tight({ subsets: ['latin'], variable: '--font-sans', weight: ['400', '500', '600'] });
 export const metadata: Metadata = {
-  title: { default: 'Pinnacle Design Studio', template: '%s — Pinnacle Design Studio' },
-  description: 'A considered record of spaces made by Pinnacle Design Studio.',
+  title: { default: 'Pinnacle Design Studio | Hyderabad', template: '%s | Pinnacle Design Studio' },
+  description: 'Pinnacle Design Studio in Hyderabad, India works across architecture, interiors, and the public realm.',
   metadataBase: SITE_URL,
   icons: { icon: '/brand/pinnacle-mark.png' },
   openGraph: {
-    title: 'Pinnacle Design Studio',
-    description: 'Architecture, interiors, and the spaces between.',
+    title: 'Pinnacle Design Studio | Hyderabad',
+    description: 'Pinnacle Design Studio in Hyderabad, India works across architecture, interiors, and the public realm.',
     type: 'website',
     url: siteUrlFor('/'),
   },
