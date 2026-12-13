@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProjectGallery } from '@/components/ui/project-gallery';
 import { getProject, projects } from '@/data/projects';
+import { siteUrlFor } from '@/lib/site-url';
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -11,10 +12,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = getProject(slug);
   return project
-    ? {
+      ? {
         title: project.title,
         description: project.summary,
-        openGraph: { title: project.title, description: project.summary, images: [project.image] },
+        alternates: { canonical: siteUrlFor(`/projects/${project.slug}`) },
+        openGraph: {
+          title: project.title,
+          description: project.summary,
+          images: [project.image],
+          type: 'website',
+          url: siteUrlFor(`/projects/${project.slug}`),
+        },
       }
     : { title: 'Project not found' };
 }

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import { siteUrlFor } from '@/lib/site-url';
 import { HeroCorridor } from '@/components/ui/hero-corridor';
 import { SelectedWorkFan } from '@/components/ui/selected-work-fan';
 import { selectedWorkProjects } from '@/data/selected-work';
@@ -9,6 +11,16 @@ import { PhilosophySection } from '@/components/ui/philosophy-section';
 import { LoadingGate } from '@/components/loading-gate';
 
 const fanProjects = selectedWorkProjects;
+
+export const metadata: Metadata = {
+  alternates: { canonical: siteUrlFor('/') },
+  openGraph: {
+    title: 'Pinnacle Design Studio',
+    description: 'Architecture, interiors, and the spaces between.',
+    type: 'website',
+    url: siteUrlFor('/'),
+  },
+};
 
 export default function Home() {
   return <LoadingGate><main>

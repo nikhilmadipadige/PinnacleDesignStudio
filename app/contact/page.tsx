@@ -1,10 +1,18 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import PortalFieldCollection from '@/components/ui/portal-field';
+import { siteUrlFor } from '@/lib/site-url';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Contact Pinnacle Design Studio for architecture, interiors, and landscape design commissions.',
+  alternates: { canonical: siteUrlFor('/contact') },
+  openGraph: {
+    title: 'Contact',
+    description: 'Contact Pinnacle Design Studio for architecture, interiors, and landscape design commissions.',
+    type: 'website',
+    url: siteUrlFor('/contact'),
+  },
 };
 
 const phoneNumber = '+91 98665 59836';
