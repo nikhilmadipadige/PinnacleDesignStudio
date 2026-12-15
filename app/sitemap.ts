@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrlFor('/'), lastModified },
     { url: siteUrlFor('/projects'), lastModified },
-    { url: siteUrlFor('/philosophy'), lastModified },
     { url: siteUrlFor('/contact'), lastModified },
     ...projects.map((project) => ({
       url: siteUrlFor(`/projects/${project.slug}`),

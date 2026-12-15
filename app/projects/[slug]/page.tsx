@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ProjectGallery } from '@/components/ui/project-gallery';
 import { getProject, projects } from '@/data/projects';
 import { siteUrlFor } from '@/lib/site-url';
+import { socialShareImage } from '@/lib/social-share-image';
 
 const projectDescriptions: Record<string, string> = {
   'flat-301': 'Pinnacle Design Studio in Hyderabad, India presents FLAT 301, a residential interior shaped by warm light, tactile surfaces, and daily rituals.',
@@ -32,9 +33,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: seoTitle,
       description,
-      images: [project.image],
+      images: [socialShareImage],
       type: 'website',
       url: siteUrlFor(`/projects/${project.slug}`),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: seoTitle,
+      description,
+      images: [socialShareImage.url],
     },
   };
 }

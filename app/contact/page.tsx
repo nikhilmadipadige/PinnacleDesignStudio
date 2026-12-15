@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import PortalFieldCollection from '@/components/ui/portal-field';
 import { siteUrlFor } from '@/lib/site-url';
+import { socialShareImage } from '@/lib/social-share-image';
 
 export const metadata: Metadata = {
   title: { absolute: 'Contact | Pinnacle Design Studio, Hyderabad' },
@@ -12,6 +13,13 @@ export const metadata: Metadata = {
     description: 'Get in touch with Pinnacle Design Studio in Hyderabad, India about architecture, interior design, collaborations, or a new commission.',
     type: 'website',
     url: siteUrlFor('/contact'),
+    images: [socialShareImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact | Pinnacle Design Studio, Hyderabad',
+    description: 'Get in touch with Pinnacle Design Studio in Hyderabad, India about architecture, interior design, collaborations, or a new commission.',
+    images: [socialShareImage.url],
   },
 };
 

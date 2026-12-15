@@ -9,6 +9,7 @@ import { founders } from '@/data/founders';
 import { FoundersSection } from '@/components/founders-section';
 import { PhilosophySection } from '@/components/ui/philosophy-section';
 import { LoadingGate } from '@/components/loading-gate';
+import { socialShareImage } from '@/lib/social-share-image';
 
 const fanProjects = selectedWorkProjects;
 
@@ -21,11 +22,13 @@ export const metadata: Metadata = {
     description: 'Scaling architectural peaks with precision. Pinnacle Design Studio is an architecture and interior design studio in Hyderabad.',
     type: 'website',
     url: siteUrlFor('/'),
+    images: [socialShareImage],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Pinnacle Design Studio | Hyderabad',
     description: 'Scaling architectural peaks with precision. Pinnacle Design Studio is an architecture and interior design studio in Hyderabad.',
+    images: [socialShareImage.url],
   },
 };
 
@@ -35,7 +38,7 @@ const organizationJsonLd = {
   name: 'Pinnacle Design Studio',
   slogan: 'Scaling architectural peaks with precision.',
   url: siteUrlFor('/'),
-  logo: siteUrlFor('/brand/pinnacle-mark.png'),
+  logo: socialShareImage.url,
   email: 'info@pinnacledesignstudio.in',
   telephone: '+91 98665 59836',
   sameAs: [

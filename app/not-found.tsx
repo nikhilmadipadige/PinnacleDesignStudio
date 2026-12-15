@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { siteUrlFor } from '@/lib/site-url';
+import { socialShareImage } from '@/lib/social-share-image';
 
 export const metadata: Metadata = {
   title: { absolute: '404 | Pinnacle Design Studio' },
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
     description: 'The requested page is unavailable. Return to Pinnacle Design Studio in Hyderabad, India to explore architecture and interior projects.',
     type: 'website',
     url: siteUrlFor('/404'),
+    images: [socialShareImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '404 | Pinnacle Design Studio',
+    description: 'The requested page is unavailable. Return to Pinnacle Design Studio in Hyderabad, India to explore architecture and interior projects.',
+    images: [socialShareImage.url],
   },
 };
 
