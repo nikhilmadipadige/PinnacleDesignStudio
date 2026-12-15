@@ -98,12 +98,12 @@ title: string) {
 const mobile = vw < 768
 const n = images.length
 const cols = mobile ? 3 : clamp(Math.ceil(n / 3), 3, 5)
-const colW = mobile ? Math.round(vw * 0.6) : Math.round(clamp(vw * 0.24,
+const colW = mobile ? Math.round(vw * 0.58) : Math.round(clamp(vw * 0.24,
 260, 420))
-const gap = mobile ? 20 : Math.round(clamp(vw * 0.045, 48, 110))
-const vGap = Math.round(gap * 0.9)
+const gap = mobile ? Math.round(clamp(vw * 0.075, 26, 34)) : Math.round(clamp(vw * 0.045, 48, 110))
+const vGap = Math.round(gap * (mobile ? 1.1 : 0.9))
 // Columns start at different heights, so the canvas feels scattered, not gridded.
-const tops = [0, 0.6, 0.15, 0.75, 0.3]
+const tops = mobile ? [0, 0.22, 0.08, 0.3, 0.15] : [0, 0.6, 0.15, 0.75, 0.3]
 const heights = Array.from({ length: cols }, (_, c) => tops[c %
 tops.length] * colW * 0.7)
 const tiles: Tile[] = images.map((img, index) => {
@@ -626,11 +626,8 @@ className="pointer-events-none fixed left-0 top-0 z-[70] hidden rounded-full bg-
 View
 </div>
 {/* Top bar */}
-<motion.div
+<div
 className="pointer-events-none absolute inset-x-0 top-0 z-[62] flex items-center justify-between p-5 md:p-8"
-initial={{ opacity: 0 }}
-animate={{ opacity: ready ? 1 : 0 }}
-transition={{ duration: 0.8 }}
 style={{ paddingTop: "max(1.25rem, env(safe-area-inset-top))" }}
 >
 <Link
@@ -638,19 +635,22 @@ href="/projects"
 className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#2a2a2a]/80 px-4 py-2 text-sm text-neutral-100 transition-colors hover:bg-[#3a3a3a] focus-visible:ring-2 focus-visible:ring-white/70"
 >
 <ArrowLeft className="size-4" aria-hidden="true" />
-Projects
+Back to projects
 </Link>
 <button
 type="button"
 aria-expanded={infoOpen}
 onClick={() => setInfoOpen((v) => !v)}
-className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#2a2a2a]/80 px-4 py-2 text-sm text-neutral-100 transition-colors hover:bg-[#3a3a3a] focus-visible:ring-2 focus-visible:ring-white/70"
+aria-hidden={!ready}
+tabIndex={ready ? 0 : -1}
+style={{ opacity: ready ? 1 : 0, pointerEvents: ready ? "auto" : "none" }}
+className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#2a2a2a]/80 px-4 py-2 text-sm text-neutral-100 transition-opacity duration-300 hover:bg-[#3a3a3a] focus-visible:ring-2 focus-visible:ring-white/70"
 >
 {infoOpen ? <X className="size-4" aria-hidden="true" /> : <Info
 className="size-4" aria-hidden="true" />}
 {infoOpen ? "Close" : "Info"}
 </button>
-</motion.div>
+</div>
 {/* Bottom hint + project name */}
 <motion.div
 className="pointer-events-none absolute inset-x-0 bottom-0 z-[62] flex items-end justify-between p-5 text-xs uppercase tracking-[0.16em] text-neutral-500 md:p-8"
