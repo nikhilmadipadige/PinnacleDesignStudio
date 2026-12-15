@@ -9,7 +9,6 @@ ArrowUpRight,
 Check,
 ChevronLeft,
 ChevronRight,
-Download,
 Info,
 Link2,
 X,
@@ -39,7 +38,6 @@ description: string[]
 /** e.g. [{ label: "Location", value: "Hilltop, India" }, ...] */
 meta: { label: string; value: string }[]
 images: GalleryImage[]
-pdfHref?: string
 next?: { slug: string; title: string }
 }
 type Phase = "title" | "camera" | "ready"
@@ -198,7 +196,7 @@ unoptimized = true,
 project: GalleryProject
 unoptimized?: boolean
 }) {
-const { title, summary, description, meta, pdfHref, next } = project
+const { title, summary, description, meta, next } = project
 const images = useMemo(() => sanitizeImages(project.images), [project.images])
 const [failed, setFailed] = useState<Set<number>>(() => new Set())
 const markFailed = (index: number, src: string) => {
@@ -678,7 +676,6 @@ Tap to skip
 title={title}
 description={description}
 meta={meta}
-pdfHref={pdfHref}
 next={next}
 onClose={() => setInfoOpen(false)}
 />
@@ -700,17 +697,15 @@ onClose={() => setLightbox(null)}
 )
 }
 /* ------------------------------------------------------------------ */
-/* Info panel: description, specs, PDF and share */
+/* Info panel: description, specs and share */
 /* ------------------------------------------------------------------ */
 function InfoPanel({
 title,
 description,
 meta,
-pdfHref,
 next,
 onClose,
-}: Pick<GalleryProject, "title" | "description" | "meta" | "pdfHref" |
-"next"> & { onClose: () => void }) {
+}: Pick<GalleryProject, "title" | "description" | "meta" | "next"> & { onClose: () => void }) {
 const [copied, setCopied] = useState(false)
 const copy = async () => {
 try {
@@ -762,12 +757,6 @@ className="absolute right-4 top-4 flex size-9 items-center justify-center rounde
 className="size-4" aria-hidden="true" />}
 {copied ? "Link copied" : "Copy link"}
 </button>
-{pdfHref ? (
-<a href={pdfHref} download className={buttonClass}>
-<Download className="size-4" aria-hidden="true" />
-Download PDF
-</a>
-) : null}
 </div>
 {next ? (
 <Link

@@ -62,7 +62,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         description: project.description,
         meta: project.meta,
         images: project.images,
-        pdfHref: project.pdfHref,
         next: { slug: nextProject.slug, title: nextProject.title },
       }}
     />
